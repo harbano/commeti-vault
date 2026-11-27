@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Commeti Vault Encrypted Build v9.0 (Hardware Back-Button Navigation Fix + High-Contrast Light/Dark Theme) -->
-<html lang="en">
+<!-- Commeti Vault Encrypted Build v10.0 (Syntax-Verified + Dark Default + Back Button Fix) -->
+<html lang="en" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#f1f5f9" id="metaThemeColor">
+<meta name="theme-color" content="#0b1120" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Commeti Vault</title>
@@ -102,9 +102,15 @@
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 22px;
-    padding: 26px 22px;
+    padding: 24px 20px;
     text-align: center;
     box-shadow: var(--shadow);
+    position: relative;
+  }
+  .lock-top-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 4px;
   }
   .lock-icon {
     width: 52px;
@@ -117,7 +123,7 @@
     align-items: center;
     justify-content: center;
     font-size: 24px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .lock-title {
     font-size: 22px;
@@ -128,11 +134,11 @@
   .lock-sub {
     font-size: 13px;
     color: var(--text-sub);
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .bio-unlock-btn {
     width: 100%;
-    padding: 13px 16px;
+    padding: 12px 16px;
     border-radius: 14px;
     background: var(--primary);
     color: var(--primary-text);
@@ -144,13 +150,13 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .pin-dots {
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .pin-dot {
     width: 15px;
@@ -840,6 +846,9 @@
 <!-- ENCRYPTED PIN & BIOMETRIC LOCK SCREEN -->
 <div class="lock-screen" id="lockScreen">
   <div class="lock-card">
+    <div class="lock-top-row">
+      <button class="icon-pill-btn" id="lockThemeBtn" onclick="toggleTheme()">☀️</button>
+    </div>
     <div class="lock-icon">🔒</div>
     <div class="lock-title">Commeti Vault</div>
     <div class="lock-sub">Unlock with Fingerprint / Face ID or 6-Digit PIN</div>
@@ -887,7 +896,7 @@
         <span class="dot"></span>
         <span id="syncStatusText">Synced</span>
       </div>
-      <button class="icon-pill-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙</button>
+      <button class="icon-pill-btn" id="themeToggleBtn" onclick="toggleTheme()">☀️</button>
       <button class="icon-pill-btn" onclick="lockVault()">🔒 Lock</button>
     </div>
   </div>
@@ -1105,21 +1114,23 @@ const STORAGE_ENC_KEY = "houd_commeti_enc_v8";
 const STORAGE_REV_KEY = "houd_commeti_rev_v8";
 const STORAGE_TS_KEY = "houd_commeti_ts_v8";
 const STORAGE_ROLLBACK_KEY = "houd_commeti_rollback_v8";
-const STORAGE_THEME_KEY = "houd_commeti_theme_v9";
+const STORAGE_THEME_KEY = "houd_commeti_theme_v10";
 const BIO_CRED_ID_KEY = "houd_commeti_bio_cred_id";
 const BIO_WRAPPED_KEY = "houd_commeti_bio_wrapped";
 
 const BUILTIN_SYNC_TOPIC = "cv_vault_v8_" + VERIFY_HASH.slice(0, 20);
 const NTFY_TOPIC_URL = "https://ntfy.sh/" + BUILTIN_SYNC_TOPIC;
 
-// THEME MANAGEMENT (HIGH-CONTRAST LIGHT DEFAULT + HIGH-CONTRAST DARK OPTION)
+// THEME MANAGEMENT (HIGH-CONTRAST DARK DEFAULT + HIGH-CONTRAST LIGHT OPTION)
 function applyTheme(mode) {
-  const isDark = mode === 'dark';
+  const isDark = mode !== 'light';
   document.documentElement.classList.toggle('dark', isDark);
   const meta = document.getElementById('metaThemeColor');
   if (meta) meta.setAttribute('content', isDark ? '#0b1120' : '#f1f5f9');
-  const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+  const topBtn = document.getElementById('themeToggleBtn');
+  if (topBtn) topBtn.textContent = isDark ? '☀️' : '🌙';
+  const lockBtn = document.getElementById('lockThemeBtn');
+  if (lockBtn) lockBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
   localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
 }
 
@@ -1128,7 +1139,7 @@ function toggleTheme() {
   applyTheme(currentlyDark ? 'light' : 'dark');
 }
 
-applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || 'light');
+applyTheme(localStorage.getItem(STORAGE_THEME_KEY) || 'dark');
 
 function sha256Bytes(bytes) {
   const K = [
@@ -1245,7 +1256,7 @@ let lastPushedRevision = -1;
 let isPushing = false;
 
 let maskPhones = true;
-let currentView = 'home'; // 'home' | 'category' | 'detail'
+let currentView = 'home';
 let activeCategory = 'LEADING';
 let activeCommeti = null;
 let activeDetailTab = 'checklist';
@@ -1267,14 +1278,12 @@ function getMonthCalendarLabel(c, monthNum) {
   const totalM = startM + (monthNum - 1);
   const y = startYear + Math.floor(totalM / 12);
   const mIdx = ((totalM % 12) + 12) % 12;
-  return `${MONTH_NAMES[mIdx]} ${y}`;
+  return MONTH_NAMES[mIdx] + " " + y;
 }
 
-// =========================================================================
-// PHONE BACK BUTTON & HISTORY STACK CONTROLLER (FIXES REDIRECT TO PIN)
-// =========================================================================
+// PHONE BACK BUTTON & HISTORY STACK CONTROLLER
 function hideAllModalsDOM() {
-  ['payModal', 'potModal', 'receiptModal', 'addCommetiModal'].forEach(id => {
+  ['payModal', 'potModal', 'receiptModal', 'addCommetiModal'].forEach(function(id) {
     const el = document.getElementById(id);
     if (el) el.classList.remove('open');
   });
@@ -1282,14 +1291,14 @@ function hideAllModalsDOM() {
 
 function getOpenModalId() {
   const ids = ['payModal', 'potModal', 'receiptModal', 'addCommetiModal'];
-  for (const id of ids) {
-    const el = document.getElementById(id);
-    if (el && el.classList.contains('open')) return id;
+  for (let i = 0; i < ids.length; i++) {
+    const el = document.getElementById(ids[i]);
+    if (el && el.classList.contains('open')) return ids[i];
   }
   return null;
 }
 
-function pushNavState(viewName, extra = {}) {
+function pushNavState(viewName, extra) {
   const payload = Object.assign({
     app: 'commeti_vault',
     view: viewName,
@@ -1297,13 +1306,13 @@ function pushNavState(viewName, extra = {}) {
     commeti: activeCommeti,
     tab: activeDetailTab,
     modal: null
-  }, extra);
+  }, extra || {});
   try {
     history.pushState(payload, '', '#' + viewName);
   } catch (e) {}
 }
 
-function replaceNavState(viewName, extra = {}) {
+function replaceNavState(viewName, extra) {
   const payload = Object.assign({
     app: 'commeti_vault',
     view: viewName,
@@ -1311,7 +1320,7 @@ function replaceNavState(viewName, extra = {}) {
     commeti: activeCommeti,
     tab: activeDetailTab,
     modal: null
-  }, extra);
+  }, extra || {});
   try {
     history.replaceState(payload, '', '#' + viewName);
   } catch (e) {}
@@ -1320,7 +1329,7 @@ function replaceNavState(viewName, extra = {}) {
 function initVaultHistory() {
   try {
     history.replaceState({ app: 'commeti_vault', view: 'guard' }, '', '#vault');
-    setTimeout(() => {
+    setTimeout(function() {
       pushNavState('home');
     }, 0);
   } catch (e) {}
@@ -1347,11 +1356,10 @@ function dismissTopModal() {
   }
 }
 
-window.addEventListener('popstate', (event) => {
-  // If vault is locked, keep user on lock screen
+window.addEventListener('popstate', function(event) {
   if (!sessionKey || !state) {
     try {
-      setTimeout(() => {
+      setTimeout(function() {
         history.pushState({ app: 'commeti_vault', view: 'locked' }, '', '#locked');
       }, 0);
     } catch (e) {}
@@ -1360,14 +1368,13 @@ window.addEventListener('popstate', (event) => {
 
   const st = event.state;
 
-  // If user pressed Back while already on Home view (hit 'guard' or null state), stay on Home!
   if (!st || st.app !== 'commeti_vault' || st.view === 'guard') {
     hideAllModalsDOM();
     renderHomeView(false);
-    setTimeout(() => {
+    setTimeout(function() {
       pushNavState('home');
     }, 0);
-    showToast('On Home • Tap 🔒 Lock to exit');
+    showToast('On Home • Tap Lock to exit');
     return;
   }
 
@@ -1389,8 +1396,10 @@ window.addEventListener('popstate', (event) => {
 function checkBiometricSupport() {
   const hasCred = localStorage.getItem(BIO_CRED_ID_KEY) && localStorage.getItem(BIO_WRAPPED_KEY);
   const bioBtn = document.getElementById('bioUnlockBtn');
-  if (hasCred && window.PublicKeyCredential) bioBtn.classList.remove('hidden');
-  else bioBtn.classList.add('hidden');
+  if (bioBtn) {
+    if (hasCred && window.PublicKeyCredential) bioBtn.classList.remove('hidden');
+    else bioBtn.classList.add('hidden');
+  }
   updateBioButtonLabel();
 }
 
@@ -1398,7 +1407,7 @@ function updateBioButtonLabel() {
   const enrollBtn = document.getElementById('enrollBioBtn');
   if (!enrollBtn) return;
   const hasCred = localStorage.getItem(BIO_CRED_ID_KEY) && localStorage.getItem(BIO_WRAPPED_KEY);
-  enrollBtn.textContent = hasCred ? '🫆 Biometric Unlock: ON' : '🫆 Enable Fingerprint / Face ID';
+  enrollBtn.textContent = hasCred ? 'Biometric Unlock: ON' : 'Enable Fingerprint / Face ID';
 }
 
 async function enrollBiometrics() {
@@ -1415,7 +1424,7 @@ async function enrollBiometrics() {
 
     const cred = await navigator.credentials.create({
       publicKey: {
-        challenge,
+        challenge: challenge,
         rp: { name: "Commeti Vault" },
         user: { id: userId, name: "vault-owner", displayName: "Commeti Vault Owner" },
         pubKeyCredParams: [
@@ -1458,7 +1467,7 @@ async function triggerBiometricUnlock() {
     crypto.getRandomValues(challenge);
     const assertion = await navigator.credentials.get({
       publicKey: {
-        challenge,
+        challenge: challenge,
         allowCredentials: [{ id: b64ToBytes(credIdB64), type: "public-key" }],
         userVerification: "required",
         timeout: 60000
@@ -1481,9 +1490,9 @@ async function triggerBiometricUnlock() {
 }
 
 // PIN PAD
-function updatePinDots(isError = false) {
+function updatePinDots(isError) {
   const dots = document.querySelectorAll('.pin-dot');
-  dots.forEach((d, idx) => {
+  dots.forEach(function(d, idx) {
     d.classList.remove('filled', 'error');
     if (isError) d.classList.add('error');
     else if (idx < enteredPin.length) d.classList.add('filled');
@@ -1494,21 +1503,23 @@ function pressPin(digit) {
   if (enteredPin.length >= 6) return;
   document.getElementById('lockErr').textContent = '';
   enteredPin += digit;
-  updatePinDots();
-  if (enteredPin.length === 6) setTimeout(attemptUnlock, 50);
+  updatePinDots(false);
+  if (enteredPin.length === 6) {
+    setTimeout(attemptUnlock, 50);
+  }
 }
 
 function backPin() {
   if (enteredPin.length > 0) {
     enteredPin = enteredPin.slice(0, -1);
-    updatePinDots();
+    updatePinDots(false);
   }
 }
 
 function clearPin() {
   enteredPin = "";
   document.getElementById('lockErr').textContent = '';
-  updatePinDots();
+  updatePinDots(false);
 }
 
 function attemptUnlock() {
@@ -1516,7 +1527,10 @@ function attemptUnlock() {
   if (!verifyKey(candidateKey)) {
     document.getElementById('lockErr').textContent = 'Incorrect PIN. Try again.';
     updatePinDots(true);
-    setTimeout(() => { enteredPin = ""; updatePinDots(false); }, 500);
+    setTimeout(function() {
+      enteredPin = "";
+      updatePinDots(false);
+    }, 500);
     return;
   }
   completeUnlockWithKey(candidateKey);
@@ -1525,7 +1539,7 @@ function attemptUnlock() {
 function completeUnlockWithKey(validKey) {
   sessionKey = validKey;
   enteredPin = "";
-  updatePinDots();
+  updatePinDots(false);
   loadDecryptedState();
   document.getElementById('lockScreen').classList.add('hidden');
   document.getElementById('appContainer').classList.remove('hidden');
@@ -1545,13 +1559,13 @@ function lockVault() {
   activeCommeti = null;
   currentView = 'home';
   enteredPin = "";
-  updatePinDots();
+  updatePinDots(false);
   checkBiometricSupport();
   document.getElementById('appContainer').classList.add('hidden');
   document.getElementById('lockScreen').classList.remove('hidden');
 }
 
-window.addEventListener('keydown', (e) => {
+window.addEventListener('keydown', function(e) {
   if (document.getElementById('lockScreen').classList.contains('hidden')) return;
   if (e.key >= '0' && e.key <= '9') pressPin(e.key);
   else if (e.key === 'Backspace') backPin();
@@ -1564,7 +1578,7 @@ function applyScheduleAndPotUpgrade(st) {
     const patch = decryptStateB64(ENCRYPTED_PATCH_B64, sessionKey);
     if (st.A1K) {
       if (!st.A1K.recipients) st.A1K.recipients = {};
-      Object.keys(patch.A1K_recipients).forEach(mKey => {
+      Object.keys(patch.A1K_recipients).forEach(function(mKey) {
         if (!st.A1K.recipients[mKey] || st.A1K.recipients[mKey] === 'TBD') {
           st.A1K.recipients[mKey] = patch.A1K_recipients[mKey];
         }
@@ -1576,7 +1590,7 @@ function applyScheduleAndPotUpgrade(st) {
       if (!st.A25K.payouts) st.A25K.payouts = patch.A25K_default_payouts || {};
       if (!st.A25K.startMonth) st.A25K.startMonth = "2026-10";
     }
-    Object.keys(st).forEach(k => {
+    Object.keys(st).forEach(function(k) {
       if (!st[k].role) st[k].role = 'LEADING';
       if (!st[k].payouts) st[k].payouts = {};
       if (!st[k].recipients) st[k].recipients = {};
@@ -1603,7 +1617,7 @@ function loadDecryptedState() {
   localStorage.setItem(STORAGE_REV_KEY, "0");
 }
 
-function saveState(isUserEdit = true) {
+function saveState(isUserEdit) {
   if (!sessionKey || !state) return;
   if (isUserEdit) {
     localRevision = (localRevision || 0) + 1;
@@ -1652,7 +1666,7 @@ function setSyncIndicator(status, label) {
     txt.textContent = label || 'Synced';
     if (sub) {
       const now = new Date();
-      sub.textContent = `Rev #${localRevision} • ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+      sub.textContent = "Rev #" + localRevision + " • " + now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     }
   }
 }
@@ -1674,7 +1688,7 @@ async function pushToCloud() {
       const chunkMsg = JSON.stringify({
         v: 8,
         type: 'chunk',
-        batchId,
+        batchId: batchId,
         idx: i,
         total: totalChunks,
         data: slice
@@ -1688,7 +1702,7 @@ async function pushToCloud() {
     const manifestMsg = JSON.stringify({
       v: 8,
       type: 'manifest',
-      batchId,
+      batchId: batchId,
       total: totalChunks,
       rev: localRevision,
       updatedAt: localUpdatedAt,
@@ -1709,20 +1723,20 @@ async function pushToCloud() {
   }
 }
 
-async function pullFromCloud(silent = true) {
+async function pullFromCloud(silent) {
   if (!sessionKey) return;
   if (!silent) setSyncIndicator('syncing', 'Checking...');
 
   try {
     const res = await fetch(NTFY_TOPIC_URL + '/json?poll=1&since=all');
     const text = await res.text();
-    const lines = text.trim().split('
-');
+    const lines = text.trim().split('\n');
 
     const manifests = [];
     const chunksByBatch = {};
 
-    for (const line of lines) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
       if (!line) continue;
       try {
         const evt = JSON.parse(line);
@@ -1740,9 +1754,12 @@ async function pullFromCloud(silent = true) {
       } catch (e) {}
     }
 
-    manifests.sort((a, b) => (b.rev - a.rev) || (b.updatedAt - a.updatedAt));
+    manifests.sort(function(a, b) {
+      return (b.rev - a.rev) || (b.updatedAt - a.updatedAt);
+    });
 
-    for (const m of manifests) {
+    for (let k = 0; k < manifests.length; k++) {
+      const m = manifests[k];
       if (m.rev < localRevision) break;
       if (m.rev === localRevision && m.updatedAt <= localUpdatedAt) break;
 
@@ -1751,12 +1768,12 @@ async function pullFromCloud(silent = true) {
 
       let assembled = '';
       let complete = true;
-      for (let i = 0; i < m.total; i++) {
-        if (typeof batchChunks[i] !== 'string') {
+      for (let cIdx = 0; cIdx < m.total; cIdx++) {
+        if (typeof batchChunks[cIdx] !== 'string') {
           complete = false;
           break;
         }
-        assembled += batchChunks[i];
+        assembled += batchChunks[cIdx];
       }
 
       if (complete && assembled.length === m.len) {
@@ -1788,13 +1805,13 @@ async function pullFromCloud(silent = true) {
 }
 
 function manualSyncNow() {
-  pullFromCloud(false).then(() => {
+  pullFromCloud(false).then(function() {
     if (localRevision > 0) pushToCloud();
   });
   showToast('Cloud Synced!');
 }
 
-document.addEventListener('visibilitychange', () => {
+document.addEventListener('visibilitychange', function() {
   if (!sessionKey || !state) return;
   if (document.visibilityState === 'hidden') {
     if (localRevision > 0 && localRevision > lastPushedRevision) pushToCloud();
@@ -1803,11 +1820,11 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-window.addEventListener('focus', () => {
+window.addEventListener('focus', function() {
   if (sessionKey && state) pullFromCloud(true);
 });
 
-setInterval(() => {
+setInterval(function() {
   if (sessionKey && state && document.visibilityState === 'visible') {
     pullFromCloud(true);
   }
@@ -1832,19 +1849,21 @@ function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 2200);
+  setTimeout(function() {
+    t.style.display = 'none';
+  }, 2200);
 }
 
 function updateHomeBadges() {
   if (!state) return;
   const allKeys = Object.keys(state);
-  const leadCount = allKeys.filter(k => (state[k].role || 'LEADING') === 'LEADING').length;
-  const partCount = allKeys.filter(k => state[k].role === 'PARTICIPATING').length;
-  document.getElementById('leadingMetaBadge').textContent = `${leadCount} Active Committee${leadCount === 1 ? '' : 's'}`;
-  document.getElementById('participatingMetaBadge').textContent = partCount > 0 ? `${partCount} Active Committee${partCount === 1 ? '' : 's'}` : 'Tap to Open';
+  const leadCount = allKeys.filter(function(k) { return (state[k].role || 'LEADING') === 'LEADING'; }).length;
+  const partCount = allKeys.filter(function(k) { return state[k].role === 'PARTICIPATING'; }).length;
+  document.getElementById('leadingMetaBadge').textContent = leadCount + " Active Committee" + (leadCount === 1 ? '' : 's');
+  document.getElementById('participatingMetaBadge').textContent = partCount > 0 ? (partCount + " Active Committee" + (partCount === 1 ? '' : 's')) : 'Tap to Open';
 }
 
-function renderHomeView(pushHist = false) {
+function renderHomeView(pushHist) {
   currentView = 'home';
   activeCommeti = null;
   document.getElementById('categoryView').classList.add('hidden');
@@ -1858,7 +1877,7 @@ function openCategory(role) {
   renderCategoryView(role, true);
 }
 
-function renderCategoryView(role, pushHist = false) {
+function renderCategoryView(role, pushHist) {
   currentView = 'category';
   activeCategory = role;
   activeCommeti = null;
@@ -1885,12 +1904,12 @@ function getMonthStats(cId, month) {
   const c = state[cId];
   const mRec = c.records[month] || {};
   let collected = 0;
-  c.members.forEach(m => {
+  c.members.forEach(function(m) {
     if (mRec[m.id] && mRec[m.id].paid) collected += m.due;
   });
   const denom = c.role === 'PARTICIPATING' ? (c.members[0] ? c.members[0].due : c.potValue) : c.potValue;
   return {
-    collected,
+    collected: collected,
     pending: Math.max(0, denom - collected),
     percent: denom > 0 ? Math.min(100, Math.round((collected / denom) * 100)) : 0
   };
@@ -1899,19 +1918,14 @@ function getMonthStats(cId, month) {
 function renderCategoryCards() {
   const container = document.getElementById('cardsContainer');
   container.innerHTML = '';
-  const keys = Object.keys(state).filter(k => (state[k].role || 'LEADING') === activeCategory);
+  const keys = Object.keys(state).filter(function(k) { return (state[k].role || 'LEADING') === activeCategory; });
 
   if (keys.length === 0) {
-    container.innerHTML = `
-      <div class="empty-box">
-        <div style="font-size:16px; font-weight:800; color:var(--text-main); margin-bottom:6px;">No ${activeCategory} Committees Yet</div>
-        Tap <b>+ Add Committee</b> above right now or share your Participating committee details in Gemini chat!
-      </div>
-    `;
+    container.innerHTML = '<div class="empty-box"><div style="font-size:16px; font-weight:800; color:var(--text-main); margin-bottom:6px;">No ' + activeCategory + ' Committees Yet</div>Tap <b>+ Add Committee</b> above right now or share your Participating committee details in Gemini chat!</div>';
     return;
   }
 
-  keys.forEach(cId => {
+  keys.forEach(function(cId) {
     const c = state[cId];
     const m = c.currentMonth;
     const calLabel = getMonthCalendarLabel(c, m);
@@ -1920,37 +1934,8 @@ function renderCategoryCards() {
     const potSettled = c.payouts && c.payouts[m] && c.payouts[m].settled;
     const card = document.createElement('div');
     card.className = 'commeti-card';
-    card.onclick = () => openCommeti(cId);
-    card.innerHTML = `
-      <div class="card-header">
-        <div>
-          <div class="card-title">${c.name}</div>
-          <div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Rs. ${c.sharePrice.toLocaleString()} / share • ${calLabel}</div>
-        </div>
-        <div class="card-pill">Month ${m} of ${c.totalMonths}</div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="stat-label">Total Pot</div>
-          <div class="stat-val blue">Rs. ${c.potValue.toLocaleString()}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">${c.role === 'PARTICIPATING' ? 'Your Share' : 'Collected'}</div>
-          <div class="stat-val green">Rs. ${stats.collected.toLocaleString()}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Pot Status</div>
-          <div class="stat-val ${potSettled ? 'green' : 'amber'}">${potSettled ? '✓ Handed Over' : 'Pending'}</div>
-        </div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" style="width:${stats.percent}%"></div>
-      </div>
-      <div class="card-footer">
-        <span>Pot Turn: <b style="color:var(--text-main)">${recipient}</b></span>
-        <span style="color:var(--primary); font-weight:800;">Open →</span>
-      </div>
-    `;
+    card.onclick = function() { openCommeti(cId); };
+    card.innerHTML = '<div class="card-header"><div><div class="card-title">' + c.name + '</div><div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Rs. ' + c.sharePrice.toLocaleString() + ' / share • ' + calLabel + '</div></div><div class="card-pill">Month ' + m + ' of ' + c.totalMonths + '</div></div><div class="stats-grid"><div class="stat-box"><div class="stat-label">Total Pot</div><div class="stat-val blue">Rs. ' + c.potValue.toLocaleString() + '</div></div><div class="stat-box"><div class="stat-label">' + (c.role === 'PARTICIPATING' ? 'Your Share' : 'Collected') + '</div><div class="stat-val green">Rs. ' + stats.collected.toLocaleString() + '</div></div><div class="stat-box"><div class="stat-label">Pot Status</div><div class="stat-val ' + (potSettled ? 'green' : 'amber') + '">' + (potSettled ? 'Handed Over' : 'Pending') + '</div></div></div><div class="progress-wrap"><div class="progress-bar" style="width:' + stats.percent + '%"></div></div><div class="card-footer"><span>Pot Turn: <b style="color:var(--text-main)">' + recipient + '</b></span><span style="color:var(--primary); font-weight:800;">Open →</span></div>';
     container.appendChild(card);
   });
 }
@@ -1959,21 +1944,21 @@ function openCommeti(cId) {
   renderDetailView(cId, 'checklist', true);
 }
 
-function renderDetailView(cId, tabName = 'checklist', pushHist = false) {
+function renderDetailView(cId, tabName, pushHist) {
   currentView = 'detail';
   activeCommeti = cId;
-  activeDetailTab = tabName;
-  document.getElementById('tabBtnChecklist').classList.toggle('active', tabName === 'checklist');
-  document.getElementById('tabBtnHistory').classList.toggle('active', tabName === 'history');
-  document.getElementById('tabChecklistSection').classList.toggle('hidden', tabName !== 'checklist');
-  document.getElementById('tabHistorySection').classList.toggle('hidden', tabName !== 'history');
+  activeDetailTab = tabName || 'checklist';
+  document.getElementById('tabBtnChecklist').classList.toggle('active', activeDetailTab === 'checklist');
+  document.getElementById('tabBtnHistory').classList.toggle('active', activeDetailTab === 'history');
+  document.getElementById('tabChecklistSection').classList.toggle('hidden', activeDetailTab !== 'checklist');
+  document.getElementById('tabHistorySection').classList.toggle('hidden', activeDetailTab !== 'history');
 
   document.getElementById('homeView').classList.add('hidden');
   document.getElementById('categoryView').classList.add('hidden');
   document.getElementById('detailView').classList.remove('hidden');
-  document.getElementById('detailBackBtn').textContent = `← Back to ${activeCategory}`;
+  document.getElementById('detailBackBtn').textContent = '← Back to ' + activeCategory;
   renderDetail();
-  if (pushHist) pushNavState('detail', { commeti: cId, tab: tabName });
+  if (pushHist) pushNavState('detail', { commeti: cId, tab: activeDetailTab });
 }
 
 function renderDetail() {
@@ -1988,36 +1973,8 @@ function renderDetail() {
   const recipient = (potEntry && potEntry.recipient) || c.recipients[m] || 'Tap to Set';
   const isPotSettled = Boolean(potEntry && potEntry.settled);
 
-  document.getElementById('detailHeader').innerHTML = `
-    <div class="commeti-card" style="cursor:default; margin-bottom:10px;">
-      <div class="card-header">
-        <div>
-          <div class="card-title">${c.name} — Month ${m} (${calLabel})</div>
-          <div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Pot Turn: <b style="color:var(--primary)">${recipient}</b></div>
-        </div>
-        <div class="card-pill">${stats.percent}% Paid</div>
-      </div>
-      <div class="stats-grid" style="margin-bottom:8px;">
-        <div class="stat-box">
-          <div class="stat-label">Pot Value</div>
-          <div class="stat-val blue">Rs. ${c.potValue.toLocaleString()}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">${c.role === 'PARTICIPATING' ? 'Paid' : 'Collected'}</div>
-          <div class="stat-val green">Rs. ${stats.collected.toLocaleString()}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Remaining</div>
-          <div class="stat-val amber">Rs. ${stats.pending.toLocaleString()}</div>
-        </div>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" style="width:${stats.percent}%"></div>
-      </div>
-    </div>
-  `;
+  document.getElementById('detailHeader').innerHTML = '<div class="commeti-card" style="cursor:default; margin-bottom:10px;"><div class="card-header"><div><div class="card-title">' + c.name + ' — Month ' + m + ' (' + calLabel + ')</div><div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Pot Turn: <b style="color:var(--primary)">' + recipient + '</b></div></div><div class="card-pill">' + stats.percent + '% Paid</div></div><div class="stats-grid" style="margin-bottom:8px;"><div class="stat-box"><div class="stat-label">Pot Value</div><div class="stat-val blue">Rs. ' + c.potValue.toLocaleString() + '</div></div><div class="stat-box"><div class="stat-label">' + (c.role === 'PARTICIPATING' ? 'Paid' : 'Collected') + '</div><div class="stat-val green">Rs. ' + stats.collected.toLocaleString() + '</div></div><div class="stat-box"><div class="stat-label">Remaining</div><div class="stat-val amber">Rs. ' + stats.pending.toLocaleString() + '</div></div></div><div class="progress-wrap"><div class="progress-bar" style="width:' + stats.percent + '%"></div></div></div>';
 
-  // Month bar
   const mb = document.getElementById('monthBar');
   mb.innerHTML = '';
   for (let i = 1; i <= c.totalMonths; i++) {
@@ -2025,100 +1982,49 @@ function renderDetail() {
     const shortCal = getMonthCalendarLabel(c, i).split(' ')[0];
     const mRecName = (c.payouts[i] && c.payouts[i].recipient) || c.recipients[i] || '';
     chip.className = 'month-chip' + (i === m ? ' active' : '');
-    chip.textContent = `M${i} • ${shortCal}${mRecName ? ' (' + mRecName.split(' ')[0] + ')' : ''}`;
-    chip.onclick = () => {
-      c.currentMonth = i;
-      saveState(true);
-      renderDetail();
-    };
+    chip.textContent = 'M' + i + ' • ' + shortCal + (mRecName ? ' (' + mRecName.split(' ')[0] + ')' : '');
+    chip.onclick = (function(monthIdx) {
+      return function() {
+        c.currentMonth = monthIdx;
+        saveState(true);
+        renderDetail();
+      };
+    })(i);
     mb.appendChild(chip);
   }
 
-  // POT VAULT BOX
-  document.getElementById('potSectionLabel').textContent = `Month ${m} (${calLabel}) — Pot Handover & Screenshot`;
+  document.getElementById('potSectionLabel').textContent = 'Month ' + m + ' (' + calLabel + ') — Pot Handover & Screenshot';
   const potBox = document.getElementById('potVaultContainer');
   if (isPotSettled) {
-    potBox.innerHTML = `
-      <div class="pot-vault-card settled">
-        <div class="pot-top">
-          <div>
-            <div class="pot-title">🏆 Pot Taken By: ${recipient}</div>
-            <div class="pot-sub">Rs. ${c.potValue.toLocaleString()} • ${potEntry.method || 'Settled'} (${potEntry.date || 'N/A'})</div>
-            ${potEntry.note ? `<div style="font-size:11px; color:var(--text-main); margin-top:3px; font-weight:600;">${potEntry.note}</div>` : ''}
-          </div>
-          <span class="pot-status-badge">✓ Handed Over ${potEntry.ss ? '📷' : ''}</span>
-        </div>
-        <div class="pot-actions">
-          ${potEntry.ss ? `<button class="btn btn-sm btn-success" onclick="openPotReceiptModal(${m})">📷 View Pot SS</button>` : ''}
-          <button class="btn btn-sm btn-primary" onclick="openPotModal(${m})">${potEntry.ss ? 'Replace Pot SS' : '📷 Attach Pot SS'}</button>
-        </div>
-      </div>
-    `;
+    potBox.innerHTML = '<div class="pot-vault-card settled"><div class="pot-top"><div><div class="pot-title">Pot Taken By: ' + recipient + '</div><div class="pot-sub">Rs. ' + c.potValue.toLocaleString() + ' • ' + (potEntry.method || 'Settled') + ' (' + (potEntry.date || 'N/A') + ')</div>' + (potEntry.note ? '<div style="font-size:11px; color:var(--text-main); margin-top:3px; font-weight:600;">' + potEntry.note + '</div>' : '') + '</div><span class="pot-status-badge">Handed Over ' + (potEntry.ss ? 'SS' : '') + '</span></div><div class="pot-actions">' + (potEntry.ss ? '<button class="btn btn-sm btn-success" onclick="openPotReceiptModal(' + m + ')">View Pot SS</button>' : '') + '<button class="btn btn-sm btn-primary" onclick="openPotModal(' + m + ')">' + (potEntry.ss ? 'Replace Pot SS' : 'Attach Pot SS') + '</button></div></div>';
   } else {
-    potBox.innerHTML = `
-      <div class="pot-vault-card">
-        <div class="pot-top">
-          <div>
-            <div class="pot-title">🏆 Pot Recipient: ${recipient}</div>
-            <div class="pot-sub">Rs. ${c.potValue.toLocaleString()} • Upload screenshot when pot is handed over</div>
-          </div>
-          <span class="pot-status-badge">Pending</span>
-        </div>
-        <div class="pot-actions">
-          <button class="btn btn-sm btn-primary" onclick="openPotModal(${m})">📤 Drop Pot SS / Mark Given</button>
-          <button class="btn btn-sm" onclick="openPotModal(${m})">Change Recipient</button>
-        </div>
-      </div>
-    `;
+    potBox.innerHTML = '<div class="pot-vault-card"><div class="pot-top"><div><div class="pot-title">Pot Recipient: ' + recipient + '</div><div class="pot-sub">Rs. ' + c.potValue.toLocaleString() + ' • Upload screenshot when pot is handed over</div></div><span class="pot-status-badge">Pending</span></div><div class="pot-actions"><button class="btn btn-sm btn-primary" onclick="openPotModal(' + m + ')">Drop Pot SS / Mark Given</button><button class="btn btn-sm" onclick="openPotModal(' + m + ')">Change Recipient</button></div></div>';
   }
 
-  // MEMBERS LIST
   const list = document.getElementById('membersList');
   list.innerHTML = '';
   const mRec = c.records[m] || {};
 
-  c.members.forEach(mem => {
+  c.members.forEach(function(mem) {
     const rec = mRec[mem.id];
-    const isPaid = rec && rec.paid;
+    const isPaid = Boolean(rec && rec.paid);
     const row = document.createElement('div');
     row.className = 'member-item' + (isPaid ? ' paid' : '');
-    row.onclick = () => {
+    row.onclick = function() {
       if (isPaid) openReceiptModal(mem.id);
       else openPayModal(mem.id, false);
     };
 
-    let metaHtml = '';
-    if (isPaid) {
-      metaHtml = `<div class="member-meta">✓ ${rec.method || 'Paid'} (${rec.date || ''}) ${rec.ss ? '• 📷 SS Saved' : ''}</div>`;
-    }
-
-    let waBtnHtml = '';
-    if (!isPaid && mem.phone && c.role === 'LEADING') {
-      waBtnHtml = `<button class="wa-btn" onclick="sendWhatsApp(event, '${mem.id}')">Remind</button>`;
-    }
-
-    const phoneShown = mem.phone ? `• ${formatPhoneDisplay(mem.phone)}` : '';
+    const metaHtml = isPaid ? '<div class="member-meta">Paid via ' + (rec.method || 'Cleared') + ' (' + (rec.date || '') + ') ' + (rec.ss ? '• SS Saved' : '') + '</div>' : '';
+    const waBtnHtml = (!isPaid && mem.phone && c.role === 'LEADING') ? '<button class="wa-btn" onclick="sendWhatsApp(event, \'' + mem.id + '\')">Remind</button>' : '';
+    const phoneShown = mem.phone ? ('• ' + formatPhoneDisplay(mem.phone)) : '';
     const pillClass = isPaid ? (rec.ss ? 'status-btn' : 'status-btn needs-ss') : 'status-btn';
-    const pillText = isPaid ? (rec.ss ? '📷 View SS' : '📷 Add SS') : 'Mark Paid';
+    const pillText = isPaid ? (rec.ss ? 'View SS' : 'Add SS') : 'Mark Paid';
 
-    row.innerHTML = `
-      <div class="member-left">
-        <div class="check-circle">${isPaid ? '✓' : ''}</div>
-        <div>
-          <div class="member-name">${mem.name} — Rs. ${mem.due.toLocaleString()}</div>
-          <div class="member-sub">${mem.contact} ${phoneShown}</div>
-          ${metaHtml}
-        </div>
-      </div>
-      <div class="member-right">
-        ${waBtnHtml}
-        <span class="${pillClass}">${pillText}</span>
-      </div>
-    `;
+    row.innerHTML = '<div class="member-left"><div class="check-circle">' + (isPaid ? '✓' : '') + '</div><div><div class="member-name">' + mem.name + ' — Rs. ' + mem.due.toLocaleString() + '</div><div class="member-sub">' + mem.contact + ' ' + phoneShown + '</div>' + metaHtml + '</div></div><div class="member-right">' + waBtnHtml + '<span class="' + pillClass + '">' + pillText + '</span></div>';
     list.appendChild(row);
   });
 
-  // POT HISTORY TIMELINE (TAB 2)
   const histList = document.getElementById('potHistoryList');
   histList.innerHTML = '';
   for (let i = 1; i <= c.totalMonths; i++) {
@@ -2128,20 +2034,13 @@ function renderDetail() {
     const isDone = Boolean(pEnt && pEnt.settled);
     const hCard = document.createElement('div');
     hCard.className = 'history-card' + (isDone ? ' settled' : '') + (i === m ? ' current-m' : '');
-    hCard.onclick = () => {
-      if (isDone) openPotReceiptModal(i);
-      else openPotModal(i);
-    };
-    hCard.innerHTML = `
-      <div class="history-left">
-        <div class="history-month">Month ${i} (${cal}) ${i === m ? '• Current' : ''}</div>
-        <div class="history-rec">Recipient: ${recName} (Rs. ${c.potValue.toLocaleString()})</div>
-        ${isDone ? `<div class="history-meta">✓ ${pEnt.method || 'Handed Over'} (${pEnt.date || ''}) ${pEnt.ss ? '• 📷 SS Saved' : ''}</div>` : ''}
-      </div>
-      <div class="history-right">
-        <span class="mini-pill ${isDone ? 'done' : ''}">${isDone ? (pEnt.ss ? '📷 View SS' : '📷 Add SS') : 'Set / Drop SS'}</span>
-      </div>
-    `;
+    hCard.onclick = (function(monthNum, settledFlag) {
+      return function() {
+        if (settledFlag) openPotReceiptModal(monthNum);
+        else openPotModal(monthNum);
+      };
+    })(i, isDone);
+    hCard.innerHTML = '<div class="history-left"><div class="history-month">Month ' + i + ' (' + cal + ') ' + (i === m ? '• Current' : '') + '</div><div class="history-rec">Recipient: ' + recName + ' (Rs. ' + c.potValue.toLocaleString() + ')</div>' + (isDone ? '<div class="history-meta">' + (pEnt.method || 'Handed Over') + ' (' + (pEnt.date || '') + ') ' + (pEnt.ss ? '• SS Saved' : '') + '</div>' : '') + '</div><div class="history-right"><span class="mini-pill ' + (isDone ? 'done' : '') + '">' + (isDone ? (pEnt.ss ? 'View SS' : 'Add SS') : 'Set / Drop SS') + '</span></div>';
     histList.appendChild(hCard);
   }
 }
@@ -2149,23 +2048,23 @@ function renderDetail() {
 function sendWhatsApp(e, memberId) {
   e.stopPropagation();
   const c = state[activeCommeti];
-  const mem = c.members.find(x => x.id === memberId);
+  const mem = c.members.find(function(x) { return x.id === memberId; });
   if (!mem || !mem.phone) return;
   const cleanPhone = mem.phone.replace(/[^0-9]/g, '');
   const intlPhone = cleanPhone.startsWith('0') ? '92' + cleanPhone.slice(1) : cleanPhone;
-  const text = `Salam ${mem.name}, friendly reminder for ${c.name} (Month ${c.currentMonth} - ${getMonthCalendarLabel(c, c.currentMonth)}): Rs. ${mem.due.toLocaleString()} is due by the 10th. Please send the screenshot once transferred!`;
-  window.open(`https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`, '_blank');
+  const text = 'Salam ' + mem.name + ', friendly reminder for ' + c.name + ' (Month ' + c.currentMonth + ' - ' + getMonthCalendarLabel(c, c.currentMonth) + '): Rs. ' + mem.due.toLocaleString() + ' is due by the 10th. Please send the screenshot once transferred!';
+  window.open('https://wa.me/' + intlPhone + '?text=' + encodeURIComponent(text), '_blank');
 }
 
-function openPayModal(memberId, isEdit = false) {
+function openPayModal(memberId, isEdit) {
   activeMember = memberId;
   const c = state[activeCommeti];
   const m = c.currentMonth;
-  const mem = c.members.find(x => x.id === memberId);
+  const mem = c.members.find(function(x) { return x.id === memberId; });
   const existing = (isEdit && c.records[m] && c.records[m][memberId]) ? c.records[m][memberId] : null;
 
-  document.getElementById('payModalTitle').textContent = `${mem.name} — Rs. ${mem.due.toLocaleString()}`;
-  document.getElementById('payModalSub').textContent = `${c.name} • Month ${m} (${getMonthCalendarLabel(c, m)})`;
+  document.getElementById('payModalTitle').textContent = mem.name + ' — Rs. ' + mem.due.toLocaleString();
+  document.getElementById('payModalSub').textContent = c.name + ' • Month ' + m + ' (' + getMonthCalendarLabel(c, m) + ')';
   document.getElementById('payDate').value = (existing && existing.date) || new Date().toISOString().split('T')[0];
   document.getElementById('payNote').value = (existing && existing.note && !existing.note.startsWith('Restored')) ? existing.note : '';
   document.getElementById('payFile').value = '';
@@ -2185,7 +2084,7 @@ function openPayModal(memberId, isEdit = false) {
 
 function selectMethod(method, el) {
   selectedMethod = method;
-  document.querySelectorAll('#payModal .method-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('#payModal .method-btn').forEach(function(b) { b.classList.remove('active'); });
   el.classList.add('active');
   const dig = document.getElementById('digitalFields');
   if (method === 'Cash') dig.classList.add('hidden');
@@ -2194,7 +2093,7 @@ function selectMethod(method, el) {
 
 function selectPotMethod(method, el) {
   selectedPotMethod = method;
-  document.querySelectorAll('.pot-m-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.pot-m-btn').forEach(function(b) { b.classList.remove('active'); });
   el.classList.add('active');
 }
 
@@ -2255,8 +2154,8 @@ function openPotModal(monthNum) {
   const recName = existing.recipient || c.recipients[monthNum] || '';
   const cal = getMonthCalendarLabel(c, monthNum);
 
-  document.getElementById('potModalTitle').textContent = `Month ${monthNum} (${cal}) — Pot Vault`;
-  document.getElementById('potModalSub').textContent = `${c.name} • Total Pot: Rs. ${c.potValue.toLocaleString()}`;
+  document.getElementById('potModalTitle').textContent = 'Month ' + monthNum + ' (' + cal + ') — Pot Vault';
+  document.getElementById('potModalSub').textContent = c.name + ' • Total Pot: Rs. ' + c.potValue.toLocaleString();
   document.getElementById('potRecipientInput').value = recName;
   document.getElementById('potDateInput').value = existing.date || new Date().toISOString().split('T')[0];
   document.getElementById('potNoteInput').value = (existing.note && !existing.note.startsWith('Restored')) ? existing.note : '';
@@ -2312,15 +2211,9 @@ function openPotReceiptModal(monthNum) {
   if (!pEnt) return;
   const cal = getMonthCalendarLabel(c, monthNum);
 
-  document.getElementById('recTitle').textContent = `🏆 Pot Receipt — Month ${monthNum} (${cal})`;
-  document.getElementById('recSub').textContent = `${c.name} • Rs. ${c.potValue.toLocaleString()}`;
-  document.getElementById('recBody').innerHTML = `
-    <div><b>Pot Recipient:</b> ${pEnt.recipient || c.recipients[monthNum] || 'N/A'}</div>
-    <div><b>Pot Amount:</b> Rs. ${c.potValue.toLocaleString()}</div>
-    <div><b>Handover Date:</b> ${pEnt.date || 'N/A'}</div>
-    <div><b>Transfer Method:</b> ${pEnt.method || 'N/A'}</div>
-    <div><b>Note:</b> ${pEnt.note || 'None'}</div>
-  `;
+  document.getElementById('recTitle').textContent = 'Pot Receipt — Month ' + monthNum + ' (' + cal + ')';
+  document.getElementById('recSub').textContent = c.name + ' • Rs. ' + c.potValue.toLocaleString();
+  document.getElementById('recBody').innerHTML = '<div><b>Pot Recipient:</b> ' + (pEnt.recipient || c.recipients[monthNum] || 'N/A') + '</div><div><b>Pot Amount:</b> Rs. ' + c.potValue.toLocaleString() + '</div><div><b>Handover Date:</b> ' + (pEnt.date || 'N/A') + '</div><div><b>Transfer Method:</b> ' + (pEnt.method || 'N/A') + '</div><div><b>Note:</b> ' + (pEnt.note || 'None') + '</div>';
   const img = document.getElementById('recImg');
   if (pEnt.ss) {
     img.src = pEnt.ss;
@@ -2329,7 +2222,7 @@ function openPotReceiptModal(monthNum) {
     img.style.display = 'none';
   }
   document.getElementById('recUndoBtn').textContent = 'Mark Unsettled';
-  document.getElementById('recEditBtn').textContent = '📷 Add / Edit SS';
+  document.getElementById('recEditBtn').textContent = 'Add / Edit SS';
   document.getElementById('receiptModal').classList.add('open');
   pushNavState(currentView, { modal: 'receiptModal' });
 }
@@ -2339,16 +2232,11 @@ function openReceiptModal(memberId) {
   activeMember = memberId;
   const c = state[activeCommeti];
   const m = c.currentMonth;
-  const mem = c.members.find(x => x.id === memberId);
+  const mem = c.members.find(function(x) { return x.id === memberId; });
   const rec = c.records[m][memberId];
-  document.getElementById('recTitle').textContent = `${mem.name} — Rs. ${mem.due.toLocaleString()}`;
-  document.getElementById('recSub').textContent = `${c.name} • Month ${m} (${getMonthCalendarLabel(c, m)})`;
-  document.getElementById('recBody').innerHTML = `
-    <div><b>Status:</b> Paid / Cleared</div>
-    <div><b>Date:</b> ${rec.date || 'N/A'}</div>
-    <div><b>Method:</b> ${rec.method || 'N/A'}</div>
-    <div><b>Note:</b> ${rec.note || 'None'}</div>
-  `;
+  document.getElementById('recTitle').textContent = mem.name + ' — Rs. ' + mem.due.toLocaleString();
+  document.getElementById('recSub').textContent = c.name + ' • Month ' + m + ' (' + getMonthCalendarLabel(c, m) + ')';
+  document.getElementById('recBody').innerHTML = '<div><b>Status:</b> Paid / Cleared</div><div><b>Date:</b> ' + (rec.date || 'N/A') + '</div><div><b>Method:</b> ' + (rec.method || 'N/A') + '</div><div><b>Note:</b> ' + (rec.note || 'None') + '</div>';
   const img = document.getElementById('recImg');
   if (rec.ss) {
     img.src = rec.ss;
@@ -2357,7 +2245,7 @@ function openReceiptModal(memberId) {
     img.style.display = 'none';
   }
   document.getElementById('recUndoBtn').textContent = 'Undo / Unpaid';
-  document.getElementById('recEditBtn').textContent = '📷 Add / Edit SS';
+  document.getElementById('recEditBtn').textContent = 'Add / Edit SS';
   document.getElementById('receiptModal').classList.add('open');
   pushNavState(currentView, { modal: 'receiptModal' });
 }
@@ -2395,7 +2283,7 @@ function undoPayment() {
 }
 
 function openAddCommetiModal() {
-  document.getElementById('addCommetiTitle').textContent = `Add ${activeCategory} Committee`;
+  document.getElementById('addCommetiTitle').textContent = 'Add ' + activeCategory + ' Committee';
   document.getElementById('newComName').value = '';
   document.getElementById('newComShare').value = '';
   document.getElementById('newComPot').value = '';
@@ -2422,16 +2310,16 @@ function createNewCommeti() {
   recipients[myTurn] = 'You (Your Turn)';
 
   state[id] = {
-    id,
+    id: id,
     role: activeCategory,
-    name,
+    name: name,
     startMonth: "2026-10",
     sharePrice: share,
     totalShares: Math.max(1, Math.round(pot / share)),
     totalMonths: months,
     currentMonth: 1,
     potValue: pot,
-    recipients,
+    recipients: recipients,
     payouts: {},
     members: [
       { id: 'my_share_' + id, name: 'Your Monthly Installment', contact: activeCategory === 'PARTICIPATING' ? 'Tap to upload your monthly payment SS' : 'Organizer Share', phone: '', shares: 1, due: share }
@@ -2453,18 +2341,19 @@ function copyWhatsAppReport() {
   const mRec = c.records[m] || {};
   const recName = (c.payouts && c.payouts[m] && c.payouts[m].recipient) || c.recipients[m] || 'TBD';
   const potDone = Boolean(c.payouts && c.payouts[m] && c.payouts[m].settled);
-  let lines = [
-    `*${c.name} — Month ${m} (${cal}) Status*`,
-    `Pot: Rs. ${c.potValue.toLocaleString()} | Recipient: ${recName} (${potDone ? '✅ Handed Over' : '⏳ Pending'})`,
+  const lines = [
+    '*' + c.name + ' — Month ' + m + ' (' + cal + ') Status*',
+    'Pot: Rs. ' + c.potValue.toLocaleString() + ' | Recipient: ' + recName + ' (' + (potDone ? 'Handed Over' : 'Pending') + ')',
     ''
   ];
-  c.members.forEach(mem => {
-    const isPaid = mRec[mem.id] && mRec[mem.id].paid;
-    lines.push(`${isPaid ? '✅' : '⏳'} ${mem.name}: Rs. ${mem.due.toLocaleString()} (${isPaid ? 'Paid' : 'Pending'})`);
+  c.members.forEach(function(mem) {
+    const isPaid = Boolean(mRec[mem.id] && mRec[mem.id].paid);
+    lines.push((isPaid ? '[PAID] ' : '[PENDING] ') + mem.name + ': Rs. ' + mem.due.toLocaleString());
   });
-  lines.push('', `Collected: Rs. ${stats.collected.toLocaleString()} | Pending: Rs. ${stats.pending.toLocaleString()}`);
-  navigator.clipboard.writeText(lines.join('
-'));
+  lines.push('', 'Collected: Rs. ' + stats.collected.toLocaleString() + ' | Pending: Rs. ' + stats.pending.toLocaleString());
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lines.join('\n'));
+  }
   showToast('WhatsApp Report Copied!');
 }
 
@@ -2472,7 +2361,7 @@ function exportBackup() {
   if (!sessionKey || !state) return;
   const payload = {
     encrypted: true,
-    version: 9,
+    version: 10,
     rev: localRevision,
     updatedAt: localUpdatedAt,
     cipher: encryptStateObj(state, sessionKey)
@@ -2480,7 +2369,7 @@ function exportBackup() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `commeti_encrypted_backup_${new Date().toISOString().split('T')[0]}.json`;
+  a.download = 'commeti_encrypted_backup_' + new Date().toISOString().split('T')[0] + '.json';
   a.click();
   showToast('Encrypted Backup Downloaded!');
 }
