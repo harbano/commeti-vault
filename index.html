@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Commeti Vault Encrypted Build v7.1 (Fresh Copy - High-Contrast Clean UI + Auto Cloud Sync + Fingerprint/FaceID) -->
+<!-- Commeti Vault Encrypted Build v8.0 (Chunked Cloud Sync + Rollback Protection + Direct Member SS Editor) -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -47,10 +47,10 @@
   .container {
     max-width: 540px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 14px;
   }
 
-  /* LOCK SCREEN - HIGH CONTRAST & CLEAN */
+  /* LOCK SCREEN */
   .lock-screen {
     position: fixed;
     inset: 0;
@@ -113,9 +113,6 @@
     margin-bottom: 16px;
     box-shadow: 0 4px 12px rgba(29, 78, 216, 0.2);
   }
-  .bio-unlock-btn:active {
-    transform: scale(0.98);
-  }
   .pin-dots {
     display: flex;
     justify-content: center;
@@ -175,46 +172,51 @@
     font-weight: 700;
   }
 
-  /* TOP BAR */
+  /* COMPACT TOP BAR */
   .topbar {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 16px;
+    border-radius: 14px;
+    padding: 11px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    gap: 8px;
+    margin-bottom: 14px;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }
   .brand-title {
-    font-size: 19px;
+    font-size: 17px;
     font-weight: 800;
     color: var(--text-main);
+    white-space: nowrap;
   }
   .brand-sub {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--text-sub);
-    margin-top: 2px;
-    font-weight: 500;
+    margin-top: 1px;
+    font-weight: 600;
+    white-space: nowrap;
   }
   .top-actions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    flex-shrink: 0;
   }
   .badge-sync {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 12px;
+    gap: 5px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 7px 11px;
-    border-radius: 10px;
+    padding: 6px 9px;
+    border-radius: 9px;
     background: var(--success-bg);
     color: var(--success);
     border: 1px solid var(--success-border);
     cursor: pointer;
+    white-space: nowrap;
   }
   .badge-sync.syncing {
     background: var(--warn-bg);
@@ -222,20 +224,22 @@
     border-color: var(--warn-border);
   }
   .lock-now-btn {
-    padding: 7px 11px;
-    border-radius: 10px;
+    padding: 6px 9px;
+    border-radius: 9px;
     background: var(--surface-sub);
     border: 1.5px solid var(--border);
     color: var(--text-main);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
   }
   .dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background: var(--success);
+    flex-shrink: 0;
   }
   .badge-sync.syncing .dot {
     background: var(--warn);
@@ -243,7 +247,7 @@
 
   /* SECTION HEADERS */
   .section-label {
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     color: var(--text-sub);
@@ -254,26 +258,25 @@
     align-items: center;
   }
 
-  /* HOME MODE CARDS (LEADING / PARTICIPATING) */
+  /* HOME MODE CARDS */
   .gateway-card {
     background: var(--surface);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
-    transition: border-color 0.15s ease, transform 0.1s ease;
   }
   .gateway-card:active {
     transform: scale(0.99);
     border-color: var(--primary);
   }
   .gateway-heading {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
     color: var(--primary);
     letter-spacing: 0.5px;
@@ -282,24 +285,24 @@
   .gateway-sub {
     font-size: 13px;
     color: var(--text-sub);
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .gateway-meta {
-    margin-top: 10px;
+    margin-top: 9px;
     display: inline-block;
     font-size: 12px;
     font-weight: 700;
-    padding: 5px 10px;
+    padding: 4px 10px;
     border-radius: 8px;
     background: var(--primary-light);
     color: var(--primary);
     border: 1px solid var(--primary-border);
   }
   .gateway-arrow {
-    font-size: 24px;
+    font-size: 22px;
     color: var(--primary);
     font-weight: 900;
-    margin-left: 14px;
+    margin-left: 12px;
   }
 
   /* COMMITTEE SUMMARY CARD */
@@ -307,8 +310,8 @@
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
     cursor: pointer;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
@@ -316,18 +319,18 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     gap: 8px;
   }
   .card-title {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
     color: var(--text-main);
   }
   .card-pill {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 8px;
     background: var(--primary-light);
     color: var(--primary);
@@ -340,20 +343,20 @@
     gap: 8px;
     background: var(--surface-sub);
     border: 1px solid var(--border);
-    padding: 12px 10px;
+    padding: 10px 8px;
     border-radius: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .stat-label {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--text-sub);
     font-weight: 700;
     text-transform: uppercase;
   }
   .stat-val {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
-    margin-top: 3px;
+    margin-top: 2px;
     color: var(--text-main);
   }
   .stat-val.blue { color: var(--primary); }
@@ -362,7 +365,7 @@
 
   .progress-wrap {
     width: 100%;
-    height: 8px;
+    height: 7px;
     background: #e2e8f0;
     border-radius: 999px;
     overflow: hidden;
@@ -376,26 +379,26 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 12px;
+    margin-top: 10px;
     font-size: 13px;
     color: var(--text-sub);
     font-weight: 600;
   }
 
-  /* SIMPLE VIEW TABS INSIDE COMMITTEE */
+  /* VIEW TABS */
   .view-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 6px;
     background: #e2e8f0;
-    padding: 5px;
+    padding: 4px;
     border-radius: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .view-tab {
-    padding: 10px 12px;
+    padding: 9px 10px;
     border-radius: 9px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 800;
     text-align: center;
     cursor: pointer;
@@ -414,8 +417,8 @@
     background: var(--warn-bg);
     border: 1.5px solid var(--warn-border);
     border-radius: 14px;
-    padding: 15px;
-    margin-bottom: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
   }
   .pot-vault-card.settled {
     background: var(--success-bg);
@@ -425,7 +428,7 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
   }
   .pot-title {
     font-size: 15px;
@@ -433,15 +436,15 @@
     color: var(--text-main);
   }
   .pot-sub {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-sub);
     margin-top: 3px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .pot-status-badge {
     font-size: 11px;
     font-weight: 800;
-    padding: 4px 9px;
+    padding: 4px 8px;
     border-radius: 8px;
     background: #ffffff;
     color: var(--warn);
@@ -455,7 +458,7 @@
   .pot-actions {
     display: flex;
     gap: 8px;
-    margin-top: 12px;
+    margin-top: 10px;
     flex-wrap: wrap;
   }
 
@@ -465,12 +468,12 @@
     gap: 6px;
     overflow-x: auto;
     padding-bottom: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .month-chip {
-    padding: 8px 13px;
-    border-radius: 10px;
-    font-size: 13px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
     background: var(--surface);
@@ -484,17 +487,17 @@
     border-color: var(--primary);
   }
 
-  /* MEMBER ITEMS - HIGH CONTRAST */
+  /* MEMBER ITEMS */
   .member-item {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 9px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     cursor: pointer;
   }
   .member-item.paid {
@@ -504,20 +507,21 @@
   .member-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex: 1;
+    min-width: 0;
   }
   .check-circle {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
     border: 2px solid var(--border-strong);
     background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 900;
   }
   .member-item.paid .check-circle {
@@ -526,7 +530,7 @@
     color: #ffffff;
   }
   .member-name {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
     color: var(--text-main);
   }
@@ -537,38 +541,45 @@
     font-weight: 500;
   }
   .member-meta {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--success);
-    margin-top: 4px;
+    margin-top: 3px;
     font-weight: 700;
   }
   .member-right {
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
   .status-btn {
-    padding: 7px 11px;
+    padding: 6px 10px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     border: 1px solid var(--primary-border);
     background: var(--primary-light);
     color: var(--primary);
     cursor: pointer;
+    white-space: nowrap;
   }
   .member-item.paid .status-btn {
     background: var(--success-bg);
     color: var(--success);
     border-color: var(--success-border);
   }
+  .member-item.paid .status-btn.needs-ss {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: var(--warn-border);
+  }
   .wa-btn {
-    padding: 7px 10px;
+    padding: 6px 9px;
     border-radius: 8px;
     background: #ffffff;
     color: var(--success);
     border: 1.5px solid var(--success-border);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -577,9 +588,9 @@
   .history-card {
     background: var(--surface);
     border: 1.5px solid var(--border);
-    border-radius: 14px;
-    padding: 14px;
-    margin-bottom: 10px;
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -594,7 +605,7 @@
     border: 2px solid var(--primary);
   }
   .history-month {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--text-main);
   }
@@ -605,20 +616,21 @@
     font-weight: 700;
   }
   .history-meta {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--success);
     margin-top: 3px;
     font-weight: 700;
   }
   .mini-pill {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
-    padding: 6px 10px;
+    padding: 6px 9px;
     border-radius: 8px;
     background: var(--surface-sub);
     color: var(--text-main);
     border: 1px solid var(--border);
     display: inline-block;
+    white-space: nowrap;
   }
   .mini-pill.done {
     background: var(--success-bg);
@@ -630,13 +642,13 @@
   .btn-row {
     display: flex;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 12px;
     flex-wrap: wrap;
   }
   .btn {
     flex: 1;
-    min-width: 115px;
-    padding: 11px 14px;
+    min-width: 110px;
+    padding: 10px 12px;
     border-radius: 11px;
     border: 1.5px solid var(--border);
     background: var(--surface);
@@ -647,7 +659,7 @@
     text-align: center;
   }
   .btn-sm {
-    padding: 8px 12px;
+    padding: 8px 11px;
     font-size: 12px;
     border-radius: 9px;
     min-width: auto;
@@ -666,7 +678,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 9px 14px;
+    padding: 8px 13px;
     border-radius: 10px;
     background: var(--surface);
     border: 1.5px solid var(--border);
@@ -674,7 +686,7 @@
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   /* MODALS */
@@ -709,7 +721,7 @@
   .modal-sub {
     font-size: 13px;
     color: var(--text-sub);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .field-label {
     font-size: 12px;
@@ -720,23 +732,23 @@
   }
   .input {
     width: 100%;
-    padding: 11px 12px;
+    padding: 10px 12px;
     border-radius: 10px;
     border: 1.5px solid var(--border);
     background: var(--surface-sub);
     color: var(--text-main);
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .method-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .method-btn {
-    padding: 10px;
+    padding: 9px;
     border-radius: 10px;
     border: 1.5px solid var(--border);
     background: var(--surface-sub);
@@ -834,7 +846,7 @@
   <div class="topbar">
     <div>
       <div class="brand-title">Commeti Vault</div>
-      <div class="brand-sub" id="lastSyncSub">Auto-Cloud Sync Active</div>
+      <div class="brand-sub" id="lastSyncSub">Encrypted Cloud Sync</div>
     </div>
     <div class="top-actions">
       <div class="badge-sync" id="syncBadge" onclick="manualSyncNow()">
@@ -867,7 +879,7 @@
       <div class="gateway-arrow">→</div>
     </div>
 
-    <div class="section-label" style="margin-top: 22px;">Quick Settings & Security</div>
+    <div class="section-label" style="margin-top: 20px;">Security, Sync & Recovery</div>
     <div class="btn-row">
       <button class="btn btn-primary" id="enrollBioBtn" onclick="enrollBiometrics()">🫆 Enable Fingerprint / Face ID</button>
       <button class="btn" onclick="togglePhoneMask()" id="maskToggleBtn">Numbers: Masked</button>
@@ -875,7 +887,7 @@
     <div class="btn-row" style="margin-top: 8px;">
       <button class="btn" onclick="exportBackup()">Export Backup</button>
       <button class="btn" onclick="document.getElementById('importFile').click()">Restore Backup</button>
-      <button class="btn" onclick="openSyncModal()">Cloud Info</button>
+      <button class="btn" id="rollbackBtn" onclick="restorePreSyncSnapshot()">Undo Last Sync</button>
       <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)">
     </div>
   </div>
@@ -898,7 +910,7 @@
     <!-- MONTH SELECTOR BAR -->
     <div class="month-bar" id="monthBar"></div>
 
-    <!-- CLEAN 2-TAB SWITCHER (NO CONFUSING CLUTTER) -->
+    <!-- CLEAN 2-TAB SWITCHER -->
     <div class="view-tabs">
       <button class="view-tab active" id="tabBtnChecklist" onclick="switchDetailTab('checklist')">📋 Monthly Checklist</button>
       <button class="view-tab" id="tabBtnHistory" onclick="switchDetailTab('history')">🏆 Pot History (All Months)</button>
@@ -929,7 +941,7 @@
   </div>
 </div>
 
-<!-- MODAL: RECORD MEMBER PAYMENT -->
+<!-- MODAL: RECORD / EDIT MEMBER PAYMENT & SCREENSHOT -->
 <div class="modal-backdrop" id="payModal">
   <div class="modal">
     <div class="modal-title" id="payModalTitle">Record Payment</div>
@@ -956,8 +968,8 @@
     </div>
 
     <div class="btn-row">
-      <button class="btn btn-primary" onclick="savePayment(false)">Save Verified</button>
-      <button class="btn" onclick="savePayment(true)">Quick Mark Paid</button>
+      <button class="btn btn-primary" onclick="savePayment(false)">Save & Sync</button>
+      <button class="btn" onclick="savePayment(true)">Mark Paid (No SS)</button>
     </div>
     <div class="btn-row" style="margin-top:8px;">
       <button class="btn" onclick="closePayModal()">Cancel</button>
@@ -993,8 +1005,8 @@
     <img id="potPreview" class="ss-preview">
 
     <div class="btn-row">
-      <button class="btn btn-success" onclick="savePotPayout(true)">✓ Mark Pot Handed Over</button>
-      <button class="btn" onclick="savePotPayout(false)">Save Recipient Name Only</button>
+      <button class="btn btn-success" onclick="savePotPayout(true)">✓ Save Pot Handover</button>
+      <button class="btn" onclick="savePotPayout(false)">Save Recipient Only</button>
     </div>
     <div class="btn-row" style="margin-top:8px;">
       <button class="btn" onclick="closePotModal()">Cancel</button>
@@ -1010,9 +1022,9 @@
     <div id="recBody" style="font-size:14px; line-height:1.75; color:var(--text-main); margin-bottom:12px;"></div>
     <img id="recImg" class="ss-preview" style="max-height:320px;">
     <div class="btn-row" style="margin-top:14px;">
-      <button class="btn" style="color:var(--danger); border-color:#fecaca; background:var(--danger-bg);" id="recUndoBtn" onclick="undoPayment()">Undo / Mark Unpaid</button>
-      <button class="btn hidden" id="recEditPotBtn" onclick="editFromPotReceipt()">Edit / Add SS</button>
-      <button class="btn btn-primary" onclick="closeReceiptModal()">Close</button>
+      <button class="btn" style="color:var(--danger); border-color:#fecaca; background:var(--danger-bg);" id="recUndoBtn" onclick="undoPayment()">Undo / Unpaid</button>
+      <button class="btn btn-primary" id="recEditBtn" onclick="editFromReceipt()">📷 Add / Edit SS</button>
+      <button class="btn" onclick="closeReceiptModal()">Close</button>
     </div>
   </div>
 </div>
@@ -1045,39 +1057,24 @@
   </div>
 </div>
 
-<!-- MODAL: CLOUD SYNC SETTINGS -->
-<div class="modal-backdrop" id="syncModal">
-  <div class="modal">
-    <div class="modal-title">Auto-Cloud Sync Status</div>
-    <div class="modal-sub">Automatic encrypted sync across Laptop & Android</div>
-    <p style="font-size:13px; color:var(--text-sub); line-height:1.55; margin-bottom:14px;">
-      <b>Built-in Cloud Sync is Active!</b> Every change you make is encrypted with your PIN and automatically synced to the cloud when you click, switch tabs, or close the app/website.
-    </p>
-    <label class="field-label">Optional Custom Firebase DB URL (Leave blank to use built-in cloud)</label>
-    <input type="text" id="cloudUrlInput" class="input" placeholder="Built-in Encrypted Cloud Active">
-    <div class="btn-row">
-      <button class="btn btn-primary" onclick="saveCloudConfig()">Force Sync Now</button>
-      <button class="btn" onclick="closeSyncModal()">Close</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast">Saved & Synced!</div>
 
 <script>
 // CRYPTOGRAPHIC ENGINE (SHA-256 + STREAM CIPHER)
 const SALT = "cv_salt_9f8e7d6c5b4a";
 const VERIFY_HASH = "2078f915272752d42d4d91f8c00948caf6f928774949833717f5fc772aade4bb";
-const ENCRYPTED_DEFAULT_B64 = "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";
+const ENCRYPTED_DEFAULT_B64 = "y8xq0uRtMSEizLm9aJ+u8Odw60jkU0itmdOKEGdH87LKEuLP1XA5JYiDy0eLAscz1Ouc1+/GS6uubYPJPsLpt1FAzavLjca+b5QPxFgHnzvc2bi/0BNqrdd74NKF7qT4NST12MnFsXqdk3UvN6QofPu6VFTTeOWNHjuykCPA7ZfWQ8kUmgCmjUt/rZ1VXjhYomnpoP98bU+IakvLV1/mi2RZjyVoieV99+pPzszYpXmnjzdj5JPiYnXG6BbkGJ9HxcYL9Ma+dpGfcdIaSvPBPNGid7TrqmfJlD2ND60+R3eXXTCJGNsLByGg5cepfR5ApJZmZgFW/0iY3qS6Eb9dQjv/qBOE/X1kMLFdZD3MQ8Va4EonQuEI6+DAw/OLrIHJDyxV9pcdNMwzydwV9W8ElZomLyLLtRTPPwkV6g0UwHmNgYKIirQ+LFkNSHbHFzmbsffMUc3K1tjCGNSApXMjouL3h3vIVY+MMcqoaICRLKV5ZeYcXQl7aDD6/lin+5XrdnGn0HwfPF73bgMhWOQouM8ky9MBIg1JaPdfwPQhvaS3e+pNdid9LsnjKc5xCTy89J4tZ8unFNWzToKIDIKNcOyLtyaLRB/zNzAUb9ouzaRRl1srw1GadGuECEXeb4cNAqCii+ZUnndFleQ/Un079yU7w6DFGixcXVFEERQmXLdQ0KLdd2yBgIn00uaMmIhiHnxqIXX6qfvsVCfdYWXpsIxpZaPsuP16N7ZzGS3LSX9LBJPgQySLj9CVCHFEgtilFF6y6aE2wpFsNtTdZcbmg9aCZcN5rN4509OAmqhiRQl4lK50t23KOUNZq9gp2w8RoNThS86yiiEQetmaPc0XzYW01X/9mkG+f6ShvtArWAl8Xc3i15VE3d3N0rdJ/RvPJxPwqNneXd9QdMamCvucEzP0yFKRVaTC/PrdZwfCavOgOtcM8qRq0285MloeRij9zzpDSK9Nd85oitBl5LqpjYDKQeAs1wayQnCEF4LoM2sBzzgy+NJXnkJjaijZqK9BqEY2PEyvYLbP1N4/fsjumVblD8Z70iKfnugryrlR1zut1dEx1vh1+rZ0etTNr47PmRDXAwm0jRY0KUCV1R5yXnPPF+VQ+TnWrQ2vuGrJFf1Ey3iGE1fTett3nkpw0UikvUiO7VzY385/GOMVS4gxaXjbvNqwxhSC+qcoZc1/kMO0pme5CqWgYTVvsrADBUekx6X4wVPbQA4i/xz58fhLTdXHFfdhdj/+fYAIuMa2Fw4iGehRdIhizWPzxhTdfiEbPrv21iViViIcqo4cQbLghJLx5rGeTHUIKo8s9WYhphqU/1PiPT8srLZx7esTC3nzhqej8K+Kdbz6A15Y298wio2GYVh98zdlvMqJPtQnlbeb2QqTKtzKJaVOhWTJoJfhM5MdBGBe97l5GBtPbc9jNKjiHqFVPPDyrb0mcGV/0TXuruymXl6IkTApWMBoim+4i8malHXBPAN1k5ZJUB6zBriCo2mhMYs6nYmQiqzXnJF9glSs2PtCRiNPCd5/sbSTjDUqYj+v43q2M6I6myDKPPdsvFRZWI1ZVtTM1ggyUukZ2TkxrsWdBRnRGwSRqgNrmLK5eC/+CJ8nVG6g8WayjJ/Miv9i/L2bSY/8TfMVdga05W8foOxgmSz0ZEPCFtatTf2QxrcoygFX4RMqAbgRS7ZK/lcQsz2bvel4nAu4vPQ3AYM5rY/qFnm3RulTaCjQQxDnqr7jbIVuis9QLQPLkh1raU+p4mkt8w3xoO7HQgCsTzURpYj2buN5FY34uPN75+9oT9gw8hC/mjMuSqd2yHAtB6dgJdZDBjQiXXDpNd6qyJPb5mH6iPqsho8y3+Qc8nC03qIER35yTtZlH2QOeEOVrwFQsyXdbx9XyNwmqgfNhFOCNYxK1URh8GolipWEUlY2fZKUKASHYoZq8xb83Wl9vXbtBeEOZOCYjZ5BHLymVSTFmsw+nhGEg4W97B6xHY8adUmgRS7NXUyCyGr2jGV66wmfrw+bxpuApBn4qASiJ1ZhhNWaktAWcA61Ev0wYxEkr99Gl5Y1qnWWlQM+YV01TxngFhflqsuQgtlvgfhbjIvQ4RjZJ3YTvGM1+2lu5jy2/SeMfXcpiKXwK6p+1LVbAqSulpWHt52gHdmQmCe+z47g67T6PpFwej5bIzaTA6dCtDYVh1b1eZFkPnXfHXGhTy+NB0KdnAG5pOFZqNY26cFxWXog60mLRayFg5m05z2Z75FEgvh3B68nrLb3WBDk4W0kKzA+MNM9oCZPlJ1NH1FFSS3sikjCIGLjsTQXOHY9H1UD5K3FALimxopBfywVBriVfViFewroXFiZJ8gHThUAm3JTXL9yd4Q765rhCTTHkBnLLf5W3e/cZfjOOxvT1saf/++hfGyihAIrQJA0c6ChzMwG9dHGw/tGcDM9N5N6+a1ekVLro6PoI7tCf/tcxOqw8aYu/oFWXvwkctmeKKBqoZ+vbxUWTVmR5wRTo1xUq8Q9yhcf+WUfM8kOtdDzZP6aC38I68O8hKfwkr0QhOBpEOZ4p3/GAz1eE3Qpa/0k/MQQlN6UQs/4/xHe+yUcgQpUp8hETBKsNmodplIS86V7CfP3pJTqxZMHyat2iWx0wYyP8MyW6zkU0PuMkHrEyX4aslsPBPgAxuUhbJI3sD899PZYq3ohYBEfslvbBf7l0MFupoZdjxWy9G9Brj6Q2pIAAxXfTpdlD4yfZYatfz+ef00Dx5Gz7k1CRyWdcUk0QyVDPFtGNd/Qm82vQwSdKew2jK4dnW52BujsVr83uMmbLWvq4vpm60hxB8fKITPi/AhPHbqAQpO20l33rcMdZCtJq6Kwnda6ODztbmN9Dz/AvbGN7Md5NG9k2FXnLERg4XvUMolYEZLi3d1K4NsT5U5JSDPeY2W1iq7P+rf8bRidwGCMboxdc9MHLGzTA8OnskUAtgk4kr6b01YLaRRSd4eYcEsdqS91YRBqtyrKZmtagUT5A32g2N1pKQ8OjFHPci42bqCuUIkLGF0vrd15/J3IUmBYCd58WMg1RIsCiCK4rSyiVQJs8hWiviuuWxV7/d1WXginZ9f7b14EiqmjrH7mCDB6IuKvxlJjbNgoqIdBVq0y9tCCnbukX7b8YzaVn4m7zfggKms5hQkOl4nHCGac2VGTdJguvuyONQ3gcLFztOiqyq6Lw+7NBH/paXUyCQzYt4GhsujBbB5jcwm7QFKT4s2frPgVarBIyRXfa0y7Maa0sdm942N2CLY+LZKdyX813YWwUKB9GavG+U20hTIzCiCIszWZQQua5iUx5V4UwU3Viox/TWi1rMErW0+I8c9N4fp1WeTE9VZqoxDYNGRT1ondED0fwDJcKCRP2OIS4n5O+bdbrmpFzqGFjGGjp6K9fRcYMmV+yKo74NfP8gTrwFH5/H0N8QpYgpw0HMRwr6HEHT4yra9k/TPiAJGsRXmMpCN9WH8cNq+5+hQVKXPIZUK5x0aLfSqMv653pCLn7kwL1m+Q3V0gyBcpZqnwu5cF8VIF+u/h8Dejn7xbEY+1Sv7BlHCd6mYuay8TrJzkJXC4m3xTg/cb3UBc6CbanTuM8vftQILnIDNJ1EZ8hVFNvFHTrDHGzrd7WIYD4s/xfVGx+49xy/PbGwacrgjVtSxPeu0Ai0eAz7HUnX7B/e7QnTUkgsErM2quTz6RawM6KhQbLUUGLLPpKFXdewG7LicoLZhDMyNswl+J2k3sJ0KsKyb8Kh1/SZl6JWFdwqJUQuRdXH4tA9pRBJ/NKFrnkF6C4gkHAv7tUhqr1lBBk7/jJe1TgHX8TJj7Dzibqq+rxh01+vSBh8O6y7UzytpvA/roiB9r5BSPtw4jKXfRKP06wuU/fwtjDj/0M8UDV0l8U/JPDJYnxZyYXiJMmVxDVFXFaWDfrpgZG5sPbxnrH6o4qWnkiS0PmLMw5NdON90GV1PeqBT5xRHrAPakCf6LvFIqJtxRUg5E06Ce2ANfelW2yHrn481u1yBfyblvsFzyC6lD3YJmDRdzGDeXX+UbDVO2Wq71uwjcYuWoVYjm+qgnrUWXRzfoUpPtrNjf8t59CcCaSlJuSh4vCmfhKDBc2axaODivzKyDHmsROE2x494WNQHMNOS3ctml53bPrCnYfT9pH1QFmY562nmLXoXFyCvzyUVqm6wqaU4QBErw5oV/2QCTalrBvUT35AJy3cTn+V78w3oj6aIRlbtJvCF6y1AjHmEcb8A5gdgK/5YWrhJFnnImaI7kdLzfV4FhkN3BW12NHz1348jLOt2nbA5Mb/4q8vPDqLI+g29PhQxkCYV4BAOktshl0ON5b2B9VvfeiaKS8e27Z5kzrpRm6NKjdI+d1oX2Oj8zxa1eZqp7uJK0ogWMWMmTyDgN5WU97BpZ8w4mVdPNnt/qyIzgdXk+XZXdbLps/t3oPxZDl9FG24646sd/IesJaV2necPohLsAApkzhLl8818O1KqibYkhcrsPf3YigTkDrJE0Q0D3FkuHaOgFY5ICuNM/4zlLWgmYNO8V0dADkVfL55HsViEj4iNK5tnUtfJa3/qXXk3yGswj8TyASgLjP+a5enJAUi6MvURnwALmngIYg4QLYpVoNHm1KqX5bs7ookXlKGI0ddVgCO3zzSlmfPFxE1u5o+Tf/QVrmHaqmzacnN+3sdxUxRHZsC1TUOqe2FmNxxqrPykGtgu/eFC5NKV7Pi2gO3sCy1aFScFOQWaS/231L5rcIxaWAB3IO+T55dqsm0inw9iBXAQfH1jtLG9D4mXEcb9i6RR5X0+FdQkUPG/I0kMVmX6WxhWxi/GpIS8PlBCQD7gFm850i9SVN6oGrcHOHn5rtDddIK9/clN7rnWSFiFvZi2oSaWD1RQ=";
 const ENCRYPTED_PATCH_B64 = "y8xq0uQQeT9jzK32N9Obso5ovEinHh7q4obdfApSwonqdfHK1TJ6es+b0zynGIp26eqa3KrUI7jJbZzJd5TJqEhs0OeTx9Cmd4RllwdEz2nc2bj5mkg6ieVt/N2MrfbreDjntdr6gWqZmUcyOqISf7j5ChSLKbPYEXjv/3bVu4zAFYdJykim1Ep/qp0XCAdSr3Tx66AgNU/CJ2byQxO7ujMR0DBpkPd99/xL2cCK9j77y3Z389nwfmbM6GOpANob+dwduNytFt3HNpJWEb24AcH2Oo7qsWaHhDiNTeB5AG+PPhCLF91BCzK0l5L/Bw1MvpZtKkgQ6kL2iZe2VfsYDHa1+R2K5S8nNKMEMg/cTPUntQ17WLYX+svEzu+A+8/OX2NL+IRNa9R4ytAE73dDy5pFNCWe+GyYPwJWslRfiTWdwszP8eFpPEUdGjqCQjaQo+fQQZaCk4CATcaYqxggs/Pthn6GT/+gK9ujboefLqcHIvwWRxgwPXyVvRS9/MG/dBvq6TMDLUK2Nk0UU7Agnt8ixJpebktHZqZfkew5vfvmJKU=";
-const STORAGE_ENC_KEY = "houd_commeti_enc_v5";
-const STORAGE_TS_KEY = "houd_commeti_ts_v7";
-const CLOUD_URL_KEY = "houd_commeti_cloud_url";
+
+const STORAGE_ENC_KEY = "houd_commeti_enc_v8";
+const STORAGE_REV_KEY = "houd_commeti_rev_v8";
+const STORAGE_TS_KEY = "houd_commeti_ts_v8";
+const STORAGE_ROLLBACK_KEY = "houd_commeti_rollback_v8";
 const BIO_CRED_ID_KEY = "houd_commeti_bio_cred_id";
 const BIO_WRAPPED_KEY = "houd_commeti_bio_wrapped";
 
-// Deterministic encrypted sync channel derived from verify hash
-const BUILTIN_SYNC_TOPIC = "cv_vault_sync_" + VERIFY_HASH.slice(0, 20);
+// Chunked encrypted sync channel (never hits 64KB keepalive limit or 4KB ntfy limit)
+const BUILTIN_SYNC_TOPIC = "cv_vault_v8_" + VERIFY_HASH.slice(0, 20);
 const NTFY_TOPIC_URL = "https://ntfy.sh/" + BUILTIN_SYNC_TOPIC;
 
 function sha256Bytes(bytes) {
@@ -1189,7 +1186,11 @@ function decryptStateB64(b64, key32) {
 let enteredPin = "";
 let sessionKey = null;
 let state = null;
+let localRevision = parseInt(localStorage.getItem(STORAGE_REV_KEY) || "0", 10) || 0;
 let localUpdatedAt = parseInt(localStorage.getItem(STORAGE_TS_KEY) || "0", 10) || 0;
+let lastPushedRevision = -1;
+let isPushing = false;
+
 let maskPhones = true;
 let activeCategory = 'LEADING';
 let activeCommeti = null;
@@ -1215,15 +1216,12 @@ function getMonthCalendarLabel(c, monthNum) {
   return `${MONTH_NAMES[mIdx]} ${y}`;
 }
 
-// BIOMETRIC (FINGERPRINT / FACE ID) ENGINE VIA WEBAUTHN
+// BIOMETRIC (FINGERPRINT / FACE ID)
 function checkBiometricSupport() {
   const hasCred = localStorage.getItem(BIO_CRED_ID_KEY) && localStorage.getItem(BIO_WRAPPED_KEY);
   const bioBtn = document.getElementById('bioUnlockBtn');
-  if (hasCred && window.PublicKeyCredential) {
-    bioBtn.classList.remove('hidden');
-  } else {
-    bioBtn.classList.add('hidden');
-  }
+  if (hasCred && window.PublicKeyCredential) bioBtn.classList.remove('hidden');
+  else bioBtn.classList.add('hidden');
   updateBioButtonLabel();
 }
 
@@ -1237,7 +1235,7 @@ function updateBioButtonLabel() {
 async function enrollBiometrics() {
   if (!sessionKey) return;
   if (!window.PublicKeyCredential || !navigator.credentials) {
-    alert('Fingerprint / Face ID requires opening this link in Chrome or installing via Chrome "Add to Home Screen".');
+    alert('Open this page in Google Chrome or tap Chrome Menu -> Add to Home screen to use Fingerprint / Face ID.');
     return;
   }
   try {
@@ -1250,11 +1248,7 @@ async function enrollBiometrics() {
       publicKey: {
         challenge,
         rp: { name: "Commeti Vault" },
-        user: {
-          id: userId,
-          name: "vault-owner",
-          displayName: "Commeti Vault Owner"
-        },
+        user: { id: userId, name: "vault-owner", displayName: "Commeti Vault Owner" },
         pubKeyCredParams: [
           { type: "public-key", alg: -7 },
           { type: "public-key", alg: -257 }
@@ -1281,7 +1275,7 @@ async function enrollBiometrics() {
       showToast('Fingerprint / Face ID Enabled!');
     }
   } catch (err) {
-    alert('Could not register Fingerprint/Face ID on this view. Tip: Make sure screen lock (Fingerprint/Face) is turned on in your device settings, or open in Chrome.');
+    alert('Could not register Fingerprint/Face ID here. Ensure device screen lock is enabled and open in Chrome.');
   }
 }
 
@@ -1293,15 +1287,10 @@ async function triggerBiometricUnlock() {
   try {
     const challenge = new Uint8Array(32);
     crypto.getRandomValues(challenge);
-    const credIdBytes = b64ToBytes(credIdB64);
-
     const assertion = await navigator.credentials.get({
       publicKey: {
         challenge,
-        allowCredentials: [{
-          id: credIdBytes,
-          type: "public-key"
-        }],
+        allowCredentials: [{ id: b64ToBytes(credIdB64), type: "public-key" }],
         userVerification: "required",
         timeout: 60000
       }
@@ -1314,18 +1303,15 @@ async function triggerBiometricUnlock() {
       const candidateKey = new Uint8Array(32);
       for (let i = 0; i < 32; i++) candidateKey[i] = wrappedBytes[i] ^ wrapMask[i];
 
-      if (verifyKey(candidateKey)) {
-        completeUnlockWithKey(candidateKey);
-      } else {
-        document.getElementById('lockErr').textContent = 'Biometric key mismatch. Please enter PIN.';
-      }
+      if (verifyKey(candidateKey)) completeUnlockWithKey(candidateKey);
+      else document.getElementById('lockErr').textContent = 'Biometric mismatch. Enter PIN.';
     }
   } catch (err) {
-    document.getElementById('lockErr').textContent = 'Scan cancelled. Tap again or use PIN.';
+    document.getElementById('lockErr').textContent = 'Scan cancelled. Tap again or enter PIN.';
   }
 }
 
-// PIN PAD LOGIC
+// PIN PAD
 function updatePinDots(isError = false) {
   const dots = document.querySelectorAll('.pin-dot');
   dots.forEach((d, idx) => {
@@ -1361,10 +1347,7 @@ function attemptUnlock() {
   if (!verifyKey(candidateKey)) {
     document.getElementById('lockErr').textContent = 'Incorrect PIN. Try again.';
     updatePinDots(true);
-    setTimeout(() => {
-      enteredPin = "";
-      updatePinDots(false);
-    }, 500);
+    setTimeout(() => { enteredPin = ""; updatePinDots(false); }, 500);
     return;
   }
   completeUnlockWithKey(candidateKey);
@@ -1383,7 +1366,9 @@ function completeUnlockWithKey(validKey) {
 }
 
 function lockVault() {
-  pushToCloud(true);
+  if (localRevision > 0 && localRevision > lastPushedRevision) {
+    pushToCloud();
+  }
   sessionKey = null;
   state = null;
   enteredPin = "";
@@ -1433,26 +1418,55 @@ function loadDecryptedState() {
     const encLocal = localStorage.getItem(STORAGE_ENC_KEY);
     if (encLocal) {
       state = applyScheduleAndPotUpgrade(decryptStateB64(encLocal, sessionKey));
+      localRevision = parseInt(localStorage.getItem(STORAGE_REV_KEY) || "1", 10) || 1;
+      localUpdatedAt = parseInt(localStorage.getItem(STORAGE_TS_KEY) || "0", 10) || 0;
       return;
     }
   } catch (e) {}
+  // Fresh load: revision = 0 (will NOT overwrite any real user data in cloud!)
   state = applyScheduleAndPotUpgrade(decryptStateB64(ENCRYPTED_DEFAULT_B64, sessionKey));
-  saveState(false);
+  localRevision = 0;
+  localUpdatedAt = 0;
+  localStorage.setItem(STORAGE_ENC_KEY, encryptStateObj(state, sessionKey));
+  localStorage.setItem(STORAGE_REV_KEY, "0");
 }
 
-function saveState(triggerCloud = true) {
+function saveState(isUserEdit = true) {
   if (!sessionKey || !state) return;
-  localUpdatedAt = Date.now();
+  if (isUserEdit) {
+    localRevision = (localRevision || 0) + 1;
+    localUpdatedAt = Date.now();
+    localStorage.setItem(STORAGE_REV_KEY, String(localRevision));
+    localStorage.setItem(STORAGE_TS_KEY, String(localUpdatedAt));
+  }
   const encB64 = encryptStateObj(state, sessionKey);
   localStorage.setItem(STORAGE_ENC_KEY, encB64);
-  localStorage.setItem(STORAGE_TS_KEY, String(localUpdatedAt));
   updateHomeBadges();
-  if (triggerCloud) {
-    pushToCloud(false);
+  if (isUserEdit && localRevision > 0) {
+    pushToCloud();
   }
 }
 
-// AUTOMATIC CLOUD SYNC ENGINE (BUILT-IN ZERO-CONFIG + AUTO SAVE ON EXIT)
+function restorePreSyncSnapshot() {
+  if (!sessionKey) return;
+  const snap = localStorage.getItem(STORAGE_ROLLBACK_KEY);
+  if (!snap) {
+    alert('No previous sync snapshot found on this device yet.');
+    return;
+  }
+  try {
+    const parsed = JSON.parse(snap);
+    state = decryptStateB64(parsed.cipher, sessionKey);
+    saveState(true);
+    if (activeCommeti) renderDetail();
+    else if (!document.getElementById('categoryView').classList.contains('hidden')) renderCategoryCards();
+    showToast('Previous Data Restored!');
+  } catch (e) {
+    alert('Could not restore snapshot.');
+  }
+}
+
+// MULTI-CHUNK ENCRYPTED CLOUD SYNC (SUPPORTS SCREENSHOTS RELIABLY)
 function setSyncIndicator(status, label) {
   const badge = document.getElementById('syncBadge');
   const txt = document.getElementById('syncStatusText');
@@ -1463,161 +1477,162 @@ function setSyncIndicator(status, label) {
     txt.textContent = label || 'Syncing...';
   } else {
     badge.classList.remove('syncing');
-    txt.textContent = label || 'Cloud Synced';
+    txt.textContent = label || 'Synced';
     if (sub) {
       const now = new Date();
-      sub.textContent = `Auto-Synced • ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
+      sub.textContent = `Rev #${localRevision} • ${now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`;
     }
   }
 }
 
-async function pushToCloud(isLeaving = false) {
-  if (!sessionKey || !state) return;
-  setSyncIndicator('syncing', 'Saving...');
-  const cipher = encryptStateObj(state, sessionKey);
-  const ts = localUpdatedAt || Date.now();
+async function pushToCloud() {
+  // NEVER push untouched seed (revision === 0) to cloud!
+  if (!sessionKey || !state || localRevision <= 0) return;
+  if (isPushing) return;
+  isPushing = true;
+  setSyncIndicator('syncing', 'Syncing...');
 
-  // 1. Optional Custom Firebase URL if user configured one
-  const customUrl = localStorage.getItem(CLOUD_URL_KEY);
-  if (customUrl) {
-    try {
-      await fetch(customUrl + '/commeti_vault_enc.json', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ updatedAt: ts, cipher }),
-        keepalive: true
-      });
-    } catch (e) {}
-  }
-
-  // 2. Built-in Zero-Config Cloud Sync (works automatically across Browser & App)
   try {
-    if (cipher.length < 3400) {
-      const payload = JSON.stringify({ v: 7, updatedAt: ts, mode: 'direct', cipher });
+    const cipher = encryptStateObj(state, sessionKey);
+    const batchId = "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+    const CHUNK_SIZE = 2800;
+    const totalChunks = Math.ceil(cipher.length / CHUNK_SIZE);
+
+    for (let i = 0; i < totalChunks; i++) {
+      const slice = cipher.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+      const chunkMsg = JSON.stringify({
+        v: 8,
+        type: 'chunk',
+        batchId,
+        idx: i,
+        total: totalChunks,
+        data: slice
+      });
       await fetch(NTFY_TOPIC_URL, {
         method: 'POST',
-        body: payload,
-        keepalive: true
+        body: chunkMsg
       });
-    } else {
-      // Upload large encrypted state (with screenshots) to bytebin CORS store, then post pointer to ntfy
-      const blobRes = await fetch('https://bytebin.lucko.me/post', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ v: 7, updatedAt: ts, cipher }),
-        keepalive: isLeaving
-      });
-      const blobJson = await blobRes.json();
-      if (blobJson && blobJson.key) {
-        const ptrPayload = JSON.stringify({
-          v: 7,
-          updatedAt: ts,
-          mode: 'ptr',
-          url: 'https://bytebin.lucko.me/' + blobJson.key
-        });
-        await fetch(NTFY_TOPIC_URL, {
-          method: 'POST',
-          body: ptrPayload,
-          keepalive: true
-        });
-      }
     }
-    setSyncIndicator('synced', 'Cloud Synced');
+
+    const manifestMsg = JSON.stringify({
+      v: 8,
+      type: 'manifest',
+      batchId,
+      total: totalChunks,
+      rev: localRevision,
+      updatedAt: localUpdatedAt,
+      len: cipher.length
+    });
+    await fetch(NTFY_TOPIC_URL, {
+      method: 'POST',
+      body: manifestMsg,
+      keepalive: true
+    });
+
+    lastPushedRevision = localRevision;
+    setSyncIndicator('synced', 'Synced');
   } catch (e) {
-    setSyncIndicator('synced', 'Saved Locally');
+    setSyncIndicator('synced', 'Saved Local');
+  } finally {
+    isPushing = false;
   }
 }
 
 async function pullFromCloud(silent = true) {
   if (!sessionKey) return;
-  if (!silent) setSyncIndicator('syncing', 'Checking Cloud...');
+  if (!silent) setSyncIndicator('syncing', 'Checking...');
 
-  let newestRemoteTs = 0;
-  let newestCipher = null;
-
-  // 1. Check Custom Firebase URL if set
-  const customUrl = localStorage.getItem(CLOUD_URL_KEY);
-  if (customUrl) {
-    try {
-      const res = await fetch(customUrl + '/commeti_vault_enc.json');
-      const data = await res.json();
-      if (data && data.cipher && (data.updatedAt || 0) > newestRemoteTs) {
-        newestRemoteTs = data.updatedAt || 1;
-        newestCipher = data.cipher;
-      }
-    } catch (e) {}
-  }
-
-  // 2. Check Built-in Zero-Config Cloud
   try {
     const res = await fetch(NTFY_TOPIC_URL + '/json?poll=1&since=all');
     const text = await res.text();
     const lines = text.trim().split('\n');
-    for (let i = lines.length - 1; i >= 0; i--) {
-      if (!lines[i]) continue;
+
+    const manifests = [];
+    const chunksByBatch = {};
+
+    for (const line of lines) {
+      if (!line) continue;
       try {
-        const evt = JSON.parse(lines[i]);
+        const evt = JSON.parse(line);
         if (evt && evt.event === 'message' && evt.message) {
           const msg = JSON.parse(evt.message);
-          if (msg && msg.v === 7 && msg.updatedAt > newestRemoteTs) {
-            if (msg.mode === 'direct' && msg.cipher) {
-              newestRemoteTs = msg.updatedAt;
-              newestCipher = msg.cipher;
-              break;
-            } else if (msg.mode === 'ptr' && msg.url) {
-              const bRes = await fetch(msg.url);
-              const bData = await bRes.json();
-              if (bData && bData.cipher) {
-                newestRemoteTs = msg.updatedAt;
-                newestCipher = bData.cipher;
-                break;
-              }
+          if (msg && msg.v === 8) {
+            if (msg.type === 'manifest' && msg.rev > 0) {
+              manifests.push(msg);
+            } else if (msg.type === 'chunk' && msg.batchId) {
+              if (!chunksByBatch[msg.batchId]) chunksByBatch[msg.batchId] = {};
+              chunksByBatch[msg.batchId][msg.idx] = msg.data;
             }
           }
         }
-      } catch (innerErr) {}
+      } catch (e) {}
+    }
+
+    // Sort manifests newest first (by rev, then updatedAt)
+    manifests.sort((a, b) => (b.rev - a.rev) || (b.updatedAt - a.updatedAt));
+
+    for (const m of manifests) {
+      // Only pull if cloud has a strictly newer revision (or same rev with newer timestamp on fresh device)
+      if (m.rev < localRevision) break;
+      if (m.rev === localRevision && m.updatedAt <= localUpdatedAt) break;
+
+      const batchChunks = chunksByBatch[m.batchId];
+      if (!batchChunks) continue;
+
+      let assembled = '';
+      let complete = true;
+      for (let i = 0; i < m.total; i++) {
+        if (typeof batchChunks[i] !== 'string') {
+          complete = false;
+          break;
+        }
+        assembled += batchChunks[i];
+      }
+
+      if (complete && assembled.length === m.len) {
+        const dec = applyScheduleAndPotUpgrade(decryptStateB64(assembled, sessionKey));
+        if (dec && dec.A1K) {
+          // Save rollback snapshot before overwriting local state
+          if (localRevision > 0) {
+            localStorage.setItem(STORAGE_ROLLBACK_KEY, JSON.stringify({
+              rev: localRevision,
+              cipher: encryptStateObj(state, sessionKey)
+            }));
+          }
+          state = dec;
+          localRevision = m.rev;
+          localUpdatedAt = m.updatedAt;
+          lastPushedRevision = localRevision;
+          localStorage.setItem(STORAGE_ENC_KEY, encryptStateObj(state, sessionKey));
+          localStorage.setItem(STORAGE_REV_KEY, String(localRevision));
+          localStorage.setItem(STORAGE_TS_KEY, String(localUpdatedAt));
+          updateHomeBadges();
+          if (activeCommeti) renderDetail();
+          else if (!document.getElementById('categoryView').classList.contains('hidden')) renderCategoryCards();
+          if (!silent) showToast('Synced Latest Cloud Data!');
+          break;
+        }
+      }
     }
   } catch (e) {}
-
-  if (newestCipher && newestRemoteTs > localUpdatedAt) {
-    try {
-      const dec = applyScheduleAndPotUpgrade(decryptStateB64(newestCipher, sessionKey));
-      if (dec && dec.A1K) {
-        state = dec;
-        localUpdatedAt = newestRemoteTs;
-        localStorage.setItem(STORAGE_ENC_KEY, encryptStateObj(state, sessionKey));
-        localStorage.setItem(STORAGE_TS_KEY, String(localUpdatedAt));
-        updateHomeBadges();
-        if (activeCommeti) renderDetail();
-        else if (!document.getElementById('categoryView').classList.contains('hidden')) renderCategoryCards();
-        if (!silent) showToast('Latest Cloud Data Loaded!');
-      }
-    } catch (e) {}
-  }
-  setSyncIndicator('synced', 'Cloud Synced');
+  setSyncIndicator('synced', 'Synced');
 }
 
 function manualSyncNow() {
-  pullFromCloud(false).then(() => pushToCloud(false));
+  pullFromCloud(false).then(() => {
+    if (localRevision > 0) pushToCloud();
+  });
   showToast('Cloud Synced!');
 }
 
-// AUTO-SAVE & AUTO-SYNC WHEN LEAVING APP OR WEBSITE OR SWITCHING TABS
+// AUTO-SAVE WHEN LEAVING APP OR SWITCHING TABS
 document.addEventListener('visibilitychange', () => {
   if (!sessionKey || !state) return;
   if (document.visibilityState === 'hidden') {
-    pushToCloud(true);
+    if (localRevision > 0 && localRevision > lastPushedRevision) pushToCloud();
   } else if (document.visibilityState === 'visible') {
     pullFromCloud(true);
   }
-});
-
-window.addEventListener('pagehide', () => {
-  if (sessionKey && state) pushToCloud(true);
-});
-
-window.addEventListener('beforeunload', () => {
-  if (sessionKey && state) pushToCloud(true);
 });
 
 window.addEventListener('focus', () => {
@@ -1628,7 +1643,7 @@ setInterval(() => {
   if (sessionKey && state && document.visibilityState === 'visible') {
     pullFromCloud(true);
   }
-}, 25000);
+}, 20000);
 
 // UI HELPERS
 function formatPhoneDisplay(phone) {
@@ -1734,7 +1749,7 @@ function renderCategoryCards() {
       <div class="card-header">
         <div>
           <div class="card-title">${c.name}</div>
-          <div style="font-size:13px; color:var(--text-sub); margin-top:2px; font-weight:600;">Rs. ${c.sharePrice.toLocaleString()} / share • ${calLabel}</div>
+          <div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Rs. ${c.sharePrice.toLocaleString()} / share • ${calLabel}</div>
         </div>
         <div class="card-pill">Month ${m} of ${c.totalMonths}</div>
       </div>
@@ -1786,15 +1801,15 @@ function renderDetail() {
   const isPotSettled = Boolean(potEntry && potEntry.settled);
 
   document.getElementById('detailHeader').innerHTML = `
-    <div class="commeti-card" style="cursor:default; margin-bottom:12px;">
+    <div class="commeti-card" style="cursor:default; margin-bottom:10px;">
       <div class="card-header">
         <div>
           <div class="card-title">${c.name} — Month ${m} (${calLabel})</div>
-          <div style="font-size:13px; color:var(--text-sub); margin-top:3px; font-weight:600;">Pot Turn: <b style="color:var(--primary)">${recipient}</b></div>
+          <div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-weight:600;">Pot Turn: <b style="color:var(--primary)">${recipient}</b></div>
         </div>
         <div class="card-pill">${stats.percent}% Paid</div>
       </div>
-      <div class="stats-grid" style="margin-bottom:10px;">
+      <div class="stats-grid" style="margin-bottom:8px;">
         <div class="stat-box">
           <div class="stat-label">Pot Value</div>
           <div class="stat-val blue">Rs. ${c.potValue.toLocaleString()}</div>
@@ -1825,7 +1840,7 @@ function renderDetail() {
     chip.textContent = `M${i} • ${shortCal}${mRecName ? ' (' + mRecName.split(' ')[0] + ')' : ''}`;
     chip.onclick = () => {
       c.currentMonth = i;
-      saveState();
+      saveState(true);
       renderDetail();
     };
     mb.appendChild(chip);
@@ -1840,14 +1855,14 @@ function renderDetail() {
         <div class="pot-top">
           <div>
             <div class="pot-title">🏆 Pot Taken By: ${recipient}</div>
-            <div class="pot-sub">Rs. ${c.potValue.toLocaleString()} • ${potEntry.method || 'Settled'} on ${potEntry.date || 'N/A'}</div>
-            ${potEntry.note ? `<div style="font-size:12px; color:var(--text-main); margin-top:4px; font-weight:600;">Note: ${potEntry.note}</div>` : ''}
+            <div class="pot-sub">Rs. ${c.potValue.toLocaleString()} • ${potEntry.method || 'Settled'} (${potEntry.date || 'N/A'})</div>
+            ${potEntry.note ? `<div style="font-size:11px; color:var(--text-main); margin-top:3px; font-weight:600;">${potEntry.note}</div>` : ''}
           </div>
           <span class="pot-status-badge">✓ Handed Over ${potEntry.ss ? '📷' : ''}</span>
         </div>
         <div class="pot-actions">
-          <button class="btn btn-sm btn-success" onclick="openPotReceiptModal(${m})">${potEntry.ss ? '📷 View Pot Screenshot' : 'View Pot Details'}</button>
-          <button class="btn btn-sm" onclick="openPotModal(${m})">Edit / Change SS</button>
+          ${potEntry.ss ? `<button class="btn btn-sm btn-success" onclick="openPotReceiptModal(${m})">📷 View Pot SS</button>` : ''}
+          <button class="btn btn-sm btn-primary" onclick="openPotModal(${m})">${potEntry.ss ? 'Replace Pot SS' : '📷 Attach Pot SS'}</button>
         </div>
       </div>
     `;
@@ -1857,12 +1872,12 @@ function renderDetail() {
         <div class="pot-top">
           <div>
             <div class="pot-title">🏆 Pot Recipient: ${recipient}</div>
-            <div class="pot-sub">Total Pot: Rs. ${c.potValue.toLocaleString()} • Upload screenshot when pot is given</div>
+            <div class="pot-sub">Rs. ${c.potValue.toLocaleString()} • Upload screenshot when pot is handed over</div>
           </div>
           <span class="pot-status-badge">Pending</span>
         </div>
         <div class="pot-actions">
-          <button class="btn btn-sm btn-primary" onclick="openPotModal(${m})">📤 Drop Pot Screenshot / Mark Given</button>
+          <button class="btn btn-sm btn-primary" onclick="openPotModal(${m})">📤 Drop Pot SS / Mark Given</button>
           <button class="btn btn-sm" onclick="openPotModal(${m})">Change Recipient</button>
         </div>
       </div>
@@ -1881,12 +1896,12 @@ function renderDetail() {
     row.className = 'member-item' + (isPaid ? ' paid' : '');
     row.onclick = () => {
       if (isPaid) openReceiptModal(mem.id);
-      else openPayModal(mem.id);
+      else openPayModal(mem.id, false);
     };
 
     let metaHtml = '';
     if (isPaid) {
-      metaHtml = `<div class="member-meta">✓ Paid via ${rec.method || 'Cleared'} (${rec.date || ''}) ${rec.ss ? '• 📷 Screenshot' : ''}</div>`;
+      metaHtml = `<div class="member-meta">✓ ${rec.method || 'Paid'} (${rec.date || ''}) ${rec.ss ? '• 📷 SS Saved' : ''}</div>`;
     }
 
     let waBtnHtml = '';
@@ -1895,6 +1910,8 @@ function renderDetail() {
     }
 
     const phoneShown = mem.phone ? `• ${formatPhoneDisplay(mem.phone)}` : '';
+    const pillClass = isPaid ? (rec.ss ? 'status-btn' : 'status-btn needs-ss') : 'status-btn';
+    const pillText = isPaid ? (rec.ss ? '📷 View SS' : '📷 Add SS') : 'Mark Paid';
 
     row.innerHTML = `
       <div class="member-left">
@@ -1907,7 +1924,7 @@ function renderDetail() {
       </div>
       <div class="member-right">
         ${waBtnHtml}
-        <span class="status-btn">${isPaid ? (rec.ss ? '📷 View' : 'Paid') : 'Mark Paid'}</span>
+        <span class="${pillClass}">${pillText}</span>
       </div>
     `;
     list.appendChild(row);
@@ -1929,12 +1946,12 @@ function renderDetail() {
     };
     hCard.innerHTML = `
       <div class="history-left">
-        <div class="history-month">Month ${i} (${cal}) ${i === m ? '• Current Month' : ''}</div>
-        <div class="history-rec">Pot Recipient: ${recName} (Rs. ${c.potValue.toLocaleString()})</div>
-        ${isDone ? `<div class="history-meta">✓ ${pEnt.method || 'Handed Over'} on ${pEnt.date || ''} ${pEnt.ss ? '• 📷 Screenshot Saved' : ''}</div>` : ''}
+        <div class="history-month">Month ${i} (${cal}) ${i === m ? '• Current' : ''}</div>
+        <div class="history-rec">Recipient: ${recName} (Rs. ${c.potValue.toLocaleString()})</div>
+        ${isDone ? `<div class="history-meta">✓ ${pEnt.method || 'Handed Over'} (${pEnt.date || ''}) ${pEnt.ss ? '• 📷 SS Saved' : ''}</div>` : ''}
       </div>
       <div class="history-right">
-        <span class="mini-pill ${isDone ? 'done' : ''}">${isDone ? (pEnt.ss ? '📷 View SS' : '✓ Settled') : 'Set / Drop SS'}</span>
+        <span class="mini-pill ${isDone ? 'done' : ''}">${isDone ? (pEnt.ss ? '📷 View SS' : '📷 Add SS') : 'Set / Drop SS'}</span>
       </div>
     `;
     histList.appendChild(hCard);
@@ -1952,17 +1969,28 @@ function sendWhatsApp(e, memberId) {
   window.open(`https://wa.me/${intlPhone}?text=${encodeURIComponent(text)}`, '_blank');
 }
 
-function openPayModal(memberId) {
+function openPayModal(memberId, isEdit = false) {
   activeMember = memberId;
   const c = state[activeCommeti];
+  const m = c.currentMonth;
   const mem = c.members.find(x => x.id === memberId);
+  const existing = (isEdit && c.records[m] && c.records[m][memberId]) ? c.records[m][memberId] : null;
+
   document.getElementById('payModalTitle').textContent = `${mem.name} — Rs. ${mem.due.toLocaleString()}`;
-  document.getElementById('payModalSub').textContent = `${c.name} • Month ${c.currentMonth} (${getMonthCalendarLabel(c, c.currentMonth)})`;
-  document.getElementById('payDate').value = new Date().toISOString().split('T')[0];
-  document.getElementById('payNote').value = '';
+  document.getElementById('payModalSub').textContent = `${c.name} • Month ${m} (${getMonthCalendarLabel(c, m)})`;
+  document.getElementById('payDate').value = (existing && existing.date) || new Date().toISOString().split('T')[0];
+  document.getElementById('payNote').value = (existing && existing.note && !existing.note.startsWith('Restored')) ? existing.note : '';
   document.getElementById('payFile').value = '';
-  document.getElementById('payPreview').style.display = 'none';
-  tempScreenshot = '';
+
+  tempScreenshot = (existing && existing.ss) || '';
+  const prev = document.getElementById('payPreview');
+  if (tempScreenshot) {
+    prev.src = tempScreenshot;
+    prev.style.display = 'block';
+  } else {
+    prev.style.display = 'none';
+  }
+
   document.getElementById('payModal').classList.add('open');
 }
 
@@ -1993,13 +2021,13 @@ function handleScreenshot(e, targetType) {
     const img = new Image();
     img.onload = function() {
       const canvas = document.createElement('canvas');
-      const maxW = 750;
+      const maxW = 500;
       const scale = img.width > maxW ? maxW / img.width : 1;
       canvas.width = img.width * scale;
       canvas.height = img.height * scale;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.52);
       if (targetType === 'pot') {
         tempPotScreenshot = dataUrl;
         const prev = document.getElementById('potPreview');
@@ -2025,13 +2053,13 @@ function savePayment(skipProof) {
     paid: true,
     date: document.getElementById('payDate').value || new Date().toISOString().split('T')[0],
     method: skipProof ? 'Quick Clear' : selectedMethod,
-    note: skipProof ? 'Marked paid' : document.getElementById('payNote').value,
+    note: skipProof ? 'Marked paid' : document.getElementById('payNote').value.trim(),
     ss: skipProof ? '' : tempScreenshot
   };
-  saveState();
+  saveState(true);
   closePayModal();
   renderDetail();
-  showToast('Saved & Synced to Cloud!');
+  showToast('Saved & Synced!');
 }
 
 function openPotModal(monthNum) {
@@ -2046,7 +2074,7 @@ function openPotModal(monthNum) {
   document.getElementById('potModalSub').textContent = `${c.name} • Total Pot: Rs. ${c.potValue.toLocaleString()}`;
   document.getElementById('potRecipientInput').value = recName;
   document.getElementById('potDateInput').value = existing.date || new Date().toISOString().split('T')[0];
-  document.getElementById('potNoteInput').value = existing.note || '';
+  document.getElementById('potNoteInput').value = (existing.note && !existing.note.startsWith('Restored')) ? existing.note : '';
   document.getElementById('potFileInput').value = '';
 
   tempPotScreenshot = existing.ss || '';
@@ -2085,13 +2113,11 @@ function savePotPayout(markSettled) {
     };
     showToast('Pot Handover Saved & Synced!');
   } else {
-    if (c.payouts[m]) {
-      c.payouts[m].recipient = recName;
-    }
+    if (c.payouts[m]) c.payouts[m].recipient = recName;
     showToast('Recipient Updated & Synced!');
   }
 
-  saveState();
+  saveState(true);
   closePotModal();
   renderDetail();
 }
@@ -2111,7 +2137,7 @@ function openPotReceiptModal(monthNum) {
     <div><b>Pot Amount:</b> Rs. ${c.potValue.toLocaleString()}</div>
     <div><b>Handover Date:</b> ${pEnt.date || 'N/A'}</div>
     <div><b>Transfer Method:</b> ${pEnt.method || 'N/A'}</div>
-    <div><b>Reference / Note:</b> ${pEnt.note || 'None'}</div>
+    <div><b>Note:</b> ${pEnt.note || 'None'}</div>
   `;
   const img = document.getElementById('recImg');
   if (pEnt.ss) {
@@ -2120,15 +2146,9 @@ function openPotReceiptModal(monthNum) {
   } else {
     img.style.display = 'none';
   }
-  document.getElementById('recUndoBtn').textContent = 'Mark Pot Unsettled';
-  document.getElementById('recEditPotBtn').classList.remove('hidden');
+  document.getElementById('recUndoBtn').textContent = 'Mark Unsettled';
+  document.getElementById('recEditBtn').textContent = '📷 Add / Edit SS';
   document.getElementById('receiptModal').classList.add('open');
-}
-
-function editFromPotReceipt() {
-  const m = activePotMonth;
-  closeReceiptModal();
-  openPotModal(m);
 }
 
 function openReceiptModal(memberId) {
@@ -2153,9 +2173,21 @@ function openReceiptModal(memberId) {
   } else {
     img.style.display = 'none';
   }
-  document.getElementById('recUndoBtn').textContent = 'Undo / Mark Unpaid';
-  document.getElementById('recEditPotBtn').classList.add('hidden');
+  document.getElementById('recUndoBtn').textContent = 'Undo / Unpaid';
+  document.getElementById('recEditBtn').textContent = '📷 Add / Edit SS';
   document.getElementById('receiptModal').classList.add('open');
+}
+
+function editFromReceipt() {
+  if (receiptMode === 'pot') {
+    const m = activePotMonth;
+    closeReceiptModal();
+    openPotModal(m);
+  } else {
+    const memId = activeMember;
+    closeReceiptModal();
+    openPayModal(memId, true);
+  }
 }
 
 function closeReceiptModal() {
@@ -2168,7 +2200,7 @@ function undoPayment() {
     const m = activePotMonth;
     if (c.payouts && c.payouts[m]) {
       delete c.payouts[m];
-      saveState();
+      saveState(true);
     }
     closeReceiptModal();
     renderDetail();
@@ -2178,7 +2210,7 @@ function undoPayment() {
   const m = c.currentMonth;
   if (c.records[m] && c.records[m][activeMember]) {
     delete c.records[m][activeMember];
-    saveState();
+    saveState(true);
   }
   closeReceiptModal();
   renderDetail();
@@ -2233,7 +2265,7 @@ function createNewCommeti() {
     records: {}
   };
 
-  saveState();
+  saveState(true);
   closeAddCommetiModal();
   renderCategoryCards();
   showToast('Committee Added & Synced!');
@@ -2265,7 +2297,8 @@ function exportBackup() {
   if (!sessionKey || !state) return;
   const payload = {
     encrypted: true,
-    version: 7,
+    version: 8,
+    rev: localRevision,
     updatedAt: localUpdatedAt,
     cipher: encryptStateObj(state, sessionKey)
   };
@@ -2291,7 +2324,7 @@ function importBackup(e) {
       } else {
         throw new Error('Unrecognized backup');
       }
-      saveState();
+      saveState(true);
       updateHomeBadges();
       if (activeCommeti) renderDetail();
       showToast('Backup Restored & Synced!');
@@ -2302,23 +2335,6 @@ function importBackup(e) {
   reader.readAsText(file);
 }
 
-function openSyncModal() {
-  document.getElementById('cloudUrlInput').value = localStorage.getItem(CLOUD_URL_KEY) || '';
-  document.getElementById('syncModal').classList.add('open');
-}
-function closeSyncModal() {
-  document.getElementById('syncModal').classList.remove('open');
-}
-async function saveCloudConfig() {
-  const url = document.getElementById('cloudUrlInput').value.trim().replace(/\/$/, '');
-  localStorage.setItem(CLOUD_URL_KEY, url);
-  closeSyncModal();
-  await pullFromCloud(false);
-  await pushToCloud(false);
-  showToast('Synced with Cloud!');
-}
-
-// Initialize biometric button visibility on load
 checkBiometricSupport();
 </script>
 </body>
